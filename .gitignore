@@ -1,0 +1,11 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS-generated files
+Thumbs.db
+Desktop.ini
+.DS_Store

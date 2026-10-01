@@ -1,0 +1,153 @@
+## 
+To view keyboard shortcuts, press question mark
+[View keyboard shortcuts](https://x.com/i/keyboard_shortcuts)
+## Article
+See new posts
+# Conversation
+[Nate Herk](https://x.com/nateherk)
+[@nateherk](https://x.com/nateherk)
+I Turned GPT-6 Astra Into the Ultimate AI Second Brain 
+My AI finally understands how I work.
+I turned GPT-6 Astra in Codex into my AI operating system and second brain.
+It can work with my business knowledge, meeting notes, projects, and YouTube transcripts, so I spend less time explaining the same background every time I need help.
+The experience feels closer to talking to a cofounder who knows what's going on in my business. Getting there takes useful context, access to the right tools, and a system you keep improving.
+TL;DR
+→ Build around four Cs: context, connections, capabilities, and cadence.
+→ Start with an empty folder and an onboarding conversation.
+→ Give the AI a routing map so it knows where your information lives.
+→ Use audits and context interviews to improve the system over time.
+→ Keep the underlying knowledge in files you can use with different AI tools.
+## 
+What My AI OS Looks Like
+My Herk Brain brings together a business wiki, meeting knowledge, YouTube video knowledge, Claude memory, Codex memory, projects, skills, and agents.
+The 3D view shows those knowledge sources as connected groups.
+I can open a node, see its relationships, and find information that needs updating. An old number should be something I can spot and correct.
+I've also put the brain inside a dashboard alongside my calendar and synced YouTube, AIS, and AIS Plus stats.
+That dashboard brings in Slack, ClickUp, and email, plus upcoming meetings and summaries from past meetings. I can also look at community questions from YouTube and AIS Plus, and industry updates from YouTube and X.
+You can build toward that interface over time. The first job is making the knowledge underneath it useful.
+## 
+The Four Cs
+I organize an AI operating system around context, connections, capabilities, and cadence.
+Context and connections give it a second brain to work with. Capabilities and cadence help turn that knowledge into work.
+1. Context is the information about you that doesn't change constantly: your background, business, audience, customer pain points, goals, and priorities.
+Quarterly goals and what your business does belong here. You want the AI to have this background when it starts helping you.
+2. Connections give it access to information that changes daily: email, conversations, project management, meetings, and other tools you use.
+That lets it retrieve something when it needs it. A Slack conversation from this morning shouldn't depend on you manually copying it into a permanent context file.
+3. Capabilities are the skills and workflows that help it do specific jobs the way you want them done.
+4. Cadence is the recurring work: scheduled tasks, agents, and automations that run as part of your routine.
+These build on each other. A writing skill has much more to work with when it can find your voice guide and understand the audience you're writing for.
+For example, I asked Codex to make a sizzle reel for AI Automation Society. I didn't restate the whole business or spell out every asset it needed.
+It used the context already in my system and went into my Skool community to collect screenshots for the video.
+## 
+Three Tests for Your Second Brain
+I use three practical tests to judge whether the setup is becoming useful.
+1. A teammate asks a question, and the AI can help answer it with the right sources.
+2. You switch between fewer apps because you can do more of the work from your AI interface.
+3. You stop trying to remember everything because you can retrieve past decisions and conversations.
+Those are the three checks I use: team answers, less context switching, and getting knowledge out of my head.
+Think about a decision from last quarter or something a customer said in a meeting. I want to be able to find the relevant conversation in a meeting transcript, Slack thread, or email.
+Once the connections are working, try doing an actual task through the AI before opening all the usual tabs. That is how you start finding the missing pieces in your setup.
+## 
+Start With the Resource Pack
+The AIS OS resource pack is in my free Skool community under Classroom, then All YouTube Resources.
+Get the skills directly from the AIS OS GitHub repo: 
+[https://github.com/nateherkai/AIS-OS](https://github.com/nateherkai/AIS-OS)
+The pack I demonstrate starts with five skills:
+→ Onboard sets up your project structure and starts collecting context.
+→ Audit checks the system and identifies gaps.
+→ Link helps route the AI to the right files.
+→ Level Up helps turn audit findings into improvements.
+→ 3D Brain turns connected knowledge into a visual explorer.
+The resource pack groups onboarding, auditing, routing, improvement, and visualization into reusable skills.
+I also show Grill Me later in the walkthrough and explain that I'm adding it to the kit. That's the skill I use for deeper context interviews.
+## 
+Give the AI a Map
+AGENTS.md is the project instruction file I use with Codex. If you're coming from Claude Code, you'll recognize the role from CLAUDE.md.
+My setup keeps the shared guidance in those files synchronized. Copying the relevant instructions across gives you a starting point when moving between tools.
+I put a few core operating rules near the top, including how I want it to communicate. Most of the useful detail is routing.
+The routing map tells the agent where to look for business knowledge, writing style, course material, and active projects.
+Think of it as a map of your project. If the AI needs my writing style, it should know which reference to open. If it needs course knowledge, it should know where that lives.
+Herk-2 contains a lot of files and folders. Organizing them helps, but the agent also needs instructions for finding the right ones.
+You don't need to put every fact into AGENTS.md. Give it the rules and directions it needs to retrieve the relevant context.
+## 
+Build It From an Empty Folder
+I start the demo with a new folder on my computer called AIS OS Demo. The name is up to you.
+I use the Codex desktop app with a subscription for this walkthrough.
+1. Create a folder on your computer.
+2. In Codex, create a new local project, name it, and select that folder.
+The project setup connects Codex to the local folder you'll use for your AI OS.
+3. Paste the resource-pack URL into a task and ask it to install the pack and run onboarding.
+Here's the URL to paste into Codex: 
+[https://github.com/nateherkai/AIS-OS](https://github.com/nateherkai/AIS-OS)
+A simple request is enough: "Install this and run the onboarding so I can start giving you information and building my AI OS."
+4. Answer the onboarding questions with specific information about you and your work.
+In the demo, I work through seven questions. The skill saves answers as it goes and creates the project structure.
+I give it background about my AI education community, certification program, and live events. It also asks for recent writing so it can start capturing my voice.
+5. Inspect the files and test the context in a new task.
+The context folder now contains files for my business, personal background, and priorities.
+There's also an AGENTS.md, a voice reference, and files that support using the project with Claude Code, including CLAUDE.md and a .claude folder.
+In a new task, I ask it to tell me who I am. It can look at the saved profile and answer from that context.
+The first version will be thin. That's expected when you've only just started giving it information.
+## 
+Connect the Tools You Already Use
+Look at your bookmarks, desktop apps, and the tools you open every week.
+I group them into revenue, customers, calendar, communications, tasks, meetings, and knowledge.
+Start with the tools relevant to the work you want help with. In the walkthrough, I use Skool, Stripe, and YouTube as examples of connections you could ask Codex to help set up.
+The connection method depends on the tool. It might involve an API key, an MCP server, or browser use.
+Ask it to explain what it needs and how the connection will work. You can also ask where a file should live or why it made a particular choice.
+The context files hold relatively stable background. The connections give it a way to retrieve changing information when a task calls for it.
+## 
+Audit It, Then Improve One Thing
+Once you have some context and connections, run /audit.
+The audit checks the four Cs, scores the setup, and reviews whether your project instructions are aligned.
+My fresh demo setup scored 30/100 on its first audit.
+The foundation understood some of my context, but working connections and recurring execution were still largely unverified. That score describes the demo setup at that point.
+The audit also saves a dated report in an audits folder. Run it every Monday or every two weeks if that fits your routine, and you can compare the reports over time.
+Then run /level-up to turn the findings into a useful next step.
+Both /audit and /level-up are included in the AIS OS repo: 
+[https://github.com/nateherkai/AIS-OS](https://github.com/nateherkai/AIS-OS)
+In my demo, Level Up suggested a team action list and a certification improvement backlog.
+Those suggestions came from the bottleneck I'd described: team coordination taking time away from learning AI and making videos.
+From there, I can work through which information it needs, which connections are missing, and what we should build.
+Repeat the audit, improvement, and build cycle as you use the system. The next change should address something you actually need help with.
+## 
+Let AI Interview You
+A lot of useful context is still in your head after the first seven questions.
+I use a Grill Me skill, inspired by Matt Pocock's Grill Me, to go deeper on a specific topic.
+For example: "Use Grill Me to find out as much as you can about my current business priorities."
+The skill asks follow-up questions and saves the answers into a file, so the conversation becomes material the system can use later.
+The interview opens with a question about the single business outcome that would make the next 90 days successful.
+Spend 20 or 30 minutes on priorities, then use another session for your team, goals, or another part of your work.
+You don't have to write a perfect business manual before starting. You can explain things in a conversation and build the knowledge gradually.
+## 
+Connect the Knowledge With an LLM Wiki
+Once you have useful source material, you can start building relationships between it.
+I use Karpathy's LLM Wiki method as the starting point for this. The source describes a system that builds and maintains a wiki from your material.
+The idea is to have AI work through your sources and connect related concepts, rather than leave every note isolated.
+Copy the method's instructions into a task and ask Codex to build a wiki from the information it already has about you and your business.
+Be specific about the scope. I have separate vaults for business knowledge, YouTube videos, and meeting transcripts. You can start with one business wiki and separate things later if that becomes useful.
+After you've built up context through interviews and connected it through wikis, run the 3D Brain skill to explore those relationships visually.
+The result can run locally on your computer. In the walkthrough, I also discuss turning it into a hosted site, accessing it from other devices, and connecting a custom domain.
+Choose how you want to access it based on what belongs in the system, and keep the knowledge current as the business changes.
+## 
+Choose a Model for the Work
+Astra is the most capable model I've used, but I don't need it for every task in this setup.
+Finding a document or helping with an everyday spreadsheet can be a good place to try GPT-5.6 Sol or Terra.
+The model menu gives me a way to switch between Astra and the other available models.
+I recommend getting familiar with Astra, then trying less expensive options on your regular skills and knowledge work. In my experience, Astra consumes more of my usage allowance.
+You can also experiment with effort settings and judge the result against the task. A lighter setting may be enough for routine work, while a harder task may deserve more reasoning.
+## 
+Keep Building the Knowledge You Own
+Underneath the dashboard and 3D view, this is a collection of files and folders.
+I can use that knowledge with Codex, connect it to a Hermes agent, or work with it in Claude Code. If I change tools, I still have the underlying context to bring with me.
+The useful asset is the accumulated knowledge: your priorities, decisions, source material, and directions for finding it.
+Start with onboarding, connect a tool you need, and use the first audit to choose an improvement. Then keep getting useful context out of your head and into the system.
+I walk through the setup step by step in the full video, including where to find the free resource pack. Link in the first reply.
+Want to publish your own Article?
+[Upgrade to Premium](https://x.com/i/premium_sign_up)
+[7:43 AM · Sep 7, 2026](https://x.com/nateherk/status/2096783938354086314)
+·
+[53.8K
+ Views](https://x.com/nateherk/status/2096783938354086314/analytics)
+Relevant
+[View quotes](https://x.com/nateherk/status/2096783938354086314/quotes)
