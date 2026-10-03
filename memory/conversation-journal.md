@@ -53,3 +53,12 @@ Source: delivered user voice input.
 > Uh, which folder exactly
 
 Answer: `memory/conversation-journal.md` inside the current Personal-AI-OperatingSystem cloud checkout. Local saves do not by themselves update GitHub or another device's checkout.
+
+## 2026-10-03 — GitHub push authorization
+
+Classification: explicit user request / authorization.
+Source: delivered user voice input.
+
+> Oh, you need to push it to the uh GitHub repo so I can have a look at it
+
+Scope: publish the journal and related project-intake notes to this repository's GitHub `main` branch using an ordinary push. This does not authorize publishing a cloud environment snapshot or unrelated external actions. Actual execution evidence is in [task10](../Audit-documentation/task10.md).

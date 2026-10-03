@@ -24,4 +24,4 @@ A repository-backed conversational source journal is available for future sessio
 
 ## Next task
 
-Maintain distinct incoming user statements and confirm any ambiguous biographical details before promoting them to canonical facts. GitHub synchronization remains a separate action requiring authorization.
+Maintain distinct incoming user statements and confirm any ambiguous biographical details before promoting them to canonical facts. The user subsequently authorized GitHub synchronization; [task10](task10.md) records that follow-up.
