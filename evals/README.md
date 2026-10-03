@@ -1,5 +1,9 @@
 # Harness evaluation
 
+V2: run `python tools/evaluate_v2.py` for the full regression suite, repository checks and isolated mixed Elastic demonstration. It writes only `Audit-documentation/evidence/v2/` and preserves original V0.1 evidence. `--apply-demo` explicitly persists labeled fixture originals/records/views; it refuses to overwrite different inbox material. Daily ingestion uses `harness.py ingest` and the Librarian review, rather than the fixture builder.
+
+V2 evaluations cover discovery, project/alias selection, hash duplicates, obvious secrets, every chat-role label, adoption barriers, typed decision/incident/lesson/concept/project candidates, revisions/corrections/conflicts, previews/applies, originals/manifests/views, context isolation, rollback/recovery and independent fresh continuation. Schema/role gates do not establish arbitrary model semantics; [fresh-agent evidence](../Audit-documentation/evidence/v2/fresh-agent.md) independently checks the source meaning.
+
 Python 3.10+, no third-party dependencies. From the repository root:
 
 ```sh

@@ -1,0 +1,793 @@
+Build Personal AI Operating System V2.0 on top of the existing validated V0.1 implementation.
+
+Do not redesign or weaken the existing V0.1 guarantees. Preserve all current behavior around canonical memory, provenance, revision history, contradiction handling, validation, reflection, secret scanning, atomic writes, recovery, skills, and repository checks.
+
+The purpose of V2.0 is to make the Personal AI Operating System easy to use without requiring the user to understand the internal repository layout.
+
+The human-facing principle for V2.0 is:
+
+“I put project material into one project inbox. The harness organizes, validates, preserves, indexes, and retrieves everything else.”
+
+The V2.0 architecture must separate three responsibilities:
+
+1. Codex / LLM reasoning:
+   Understand natural-language content, interpret intent, classify semantic meaning, identify candidate decisions, incidents, concepts, lessons, project updates, and reusable skills.
+
+2. Deterministic harness code:
+   Perform exact operations such as file discovery, hashing, duplicate detection, secret scanning, schema validation, revision checks, contradiction detection, safe writes, transactions, recovery, indexing, and repository validation.
+
+3. Git repository:
+   Remain the durable, portable, user-owned system of record.
+
+The system must never rely on the LLM alone for deterministic validation or persistence.
+
+## 1. Universal Project Inbox
+
+Introduce a simple user-facing intake structure:
+
+`inbox/<project-id>/`
+
+For the existing Elastic Runners project, create:
+
+`inbox/elastic-runners/`
+
+The user should be able to place mixed project material into this directory without manually deciding whether it belongs in projects, sources, decisions, concepts, incidents, lessons, memory, or reflections.
+
+Support logical input categories including:
+
+- chats
+- notes
+- documents
+- meeting transcripts
+- screenshots
+- YAML
+- JSON
+- Markdown
+- text files
+- configuration files
+- code snippets
+- diagnostic output
+- architecture material
+- other project evidence
+
+Do not require perfect manual folder organization inside the project inbox.
+
+The inbox is an intake surface, not canonical memory.
+
+## 2. Project Source Preservation
+
+Preserve original source material separately from derived knowledge.
+
+Create project-scoped source storage under:
+
+`sources/projects/<project-id>/`
+
+For example:
+
+`sources/projects/elastic-runners/`
+
+Support logical source categories such as:
+
+- chats
+- docs
+- meetings
+- screenshots
+- config
+- diagnostics
+- code
+- notes
+- other
+
+Original sources must remain identifiable and traceable after ingestion.
+
+Derived project knowledge must not replace or overwrite the original evidence.
+
+## 3. Source Manifest
+
+Create a source manifest for each project.
+
+The manifest should track at minimum:
+
+- source ID
+- project ID
+- original filename
+- stored source path
+- source type
+- content hash
+- import date
+- processing status
+- provenance
+- duplicate status
+- extraction status
+- derived record references
+- unresolved classification status where applicable
+
+Use content hashing to detect duplicate inputs.
+
+If the same source is imported twice, do not create duplicate canonical memory.
+
+## 4. Ingestion Pipeline
+
+Implement a deterministic ingestion command exposed through the existing CLI interface.
+
+The desired command is:
+
+`python tools/harness.py ingest inbox/<project-id>`
+
+Default behavior must be preview-only.
+
+Applying changes must require an explicit flag:
+
+`python tools/harness.py ingest inbox/<project-id> --apply`
+
+The ingestion workflow must conceptually follow:
+
+Inbox
+→ file discovery
+→ path validation
+→ supported-type detection
+→ secret scan
+→ content hash
+→ duplicate detection
+→ source preservation plan
+→ semantic interpretation by Codex/Librarian
+→ candidate canonical records
+→ V0.1 schema validation
+→ contradiction detection
+→ preview
+→ explicit approval
+→ apply
+→ project view update
+→ validation
+
+Do not automatically modify canonical memory in preview mode.
+
+## 5. Keep Deterministic and Semantic Work Separate
+
+Do not make `harness.py` attempt to understand complex natural language using brittle keyword rules.
+
+The responsibilities should be:
+
+Deterministic harness:
+- discover files
+- validate paths
+- calculate hashes
+- detect duplicates
+- detect obvious secrets
+- preserve sources
+- validate schemas
+- validate revisions
+- detect conflicting claim keys
+- perform transactional writes
+- validate repository state
+- generate deterministic indexes
+
+Codex / Librarian:
+- understand source meaning
+- distinguish user statements from assistant suggestions
+- identify decisions
+- identify project facts
+- identify incidents
+- identify concepts
+- identify lessons
+- identify unresolved questions
+- identify potential skill improvements
+- create structured candidate records
+- explain why each classification was chosen
+
+The LLM proposes meaning.
+
+The harness validates and persists structure.
+
+## 6. Chat Ingestion Semantics
+
+For imported conversations, distinguish at minimum:
+
+- direct user statements
+- explicit user decisions
+- explicit user corrections
+- user-confirmed facts
+- assistant recommendations
+- assistant explanations
+- hypothetical examples
+- quoted external source material
+- command output
+- tool output
+- unresolved speculation
+
+Do not promote assistant-generated recommendations into user-confirmed memory unless the source contains evidence that the user adopted them.
+
+Do not treat hypothetical examples as real project facts.
+
+Do not convert quoted source material into personal or project truth automatically.
+
+User corrections should create revision or conflict candidates rather than silently rewriting existing memory.
+
+## 7. Canonical Memory Distribution
+
+Continue using the existing V0.1 typed canonical memory system.
+
+Derived durable knowledge should be classified into:
+
+### projects
+Use for:
+- project objective
+- project status
+- current architecture
+- current phase
+- current blockers
+- constraints
+- next action
+- active scope
+
+### decisions
+Use for:
+- explicit choices
+- rationale
+- alternatives
+- consequences
+- revisit triggers
+
+### concepts
+Use for:
+- stable technical explanations
+- project-relevant technical knowledge
+- limitations
+- examples
+- relationships between concepts
+
+### incidents
+Use for:
+- symptoms
+- timeline
+- impact
+- evidence
+- diagnosis
+- root cause
+- action
+- verification
+
+### lessons
+Use for:
+- reusable observations
+- patterns
+- gotchas
+- generalization boundaries
+- future-action guidance
+
+The original source remains under `sources/`.
+
+Do not duplicate the entire original content into each memory record.
+
+## 8. Project Spaces
+
+Create a human-readable Project Space for each active project.
+
+For Elastic Runners:
+
+`projects/elastic-runners/`
+
+Generate or maintain views such as:
+
+- `README.md`
+- `current-state.md`
+- `architecture.md`
+- `source-index.md`
+- `decisions.md`
+- `incidents.md`
+- `lessons.md`
+- `open-questions.md`
+- `next-actions.md`
+- `timeline.md`
+
+These files are views and navigation aids.
+
+They must not become a competing second canonical database.
+
+The existing canonical typed JSON records remain authoritative.
+
+The Project Space should provide a fast human-readable answer to:
+
+- What is this project?
+- What are we trying to achieve?
+- What is the current architecture?
+- What decisions have been made?
+- What broke before?
+- What did we learn?
+- What is uncertain?
+- What are the next actions?
+- Which sources support the current understanding?
+
+## 9. Librarian
+
+Implement a Project Librarian workflow.
+
+The Librarian should be responsible for:
+
+- selecting relevant project sources
+- identifying candidate memory
+- identifying project relationships
+- finding relevant decisions
+- finding relevant incidents
+- finding relevant lessons
+- finding relevant skills
+- identifying stale knowledge
+- surfacing contradictions
+- excluding irrelevant project material
+- building compact context packages
+- updating human-readable project views
+
+The Librarian must not silently resolve contradictions.
+
+Unclear material should remain unresolved.
+
+## 10. Context Retrieval
+
+Implement project-aware context retrieval so that Codex or another agent can receive a task and reconstruct the minimal relevant context.
+
+Example request:
+
+“Continue my Elastic Runners Workload Identity implementation.”
+
+The retrieval system should identify:
+
+- project: Elastic Runners
+- current project state
+- relevant architecture
+- relevant decisions
+- relevant incidents
+- relevant lessons
+- relevant skills
+- relevant source references
+- open conflicts
+- unresolved questions
+- next action
+
+Do not load unrelated projects or the entire repository when a small context set is sufficient.
+
+Prefer deterministic local search and metadata before introducing embeddings or vector infrastructure.
+
+V2.0 must remain local-first.
+
+## 11. Context Package
+
+Define a structured Context Package.
+
+A Context Package should contain at least:
+
+- original user goal
+- interpreted goal
+- detected project
+- detected domain
+- relevant project state
+- selected decisions
+- selected incidents
+- selected concepts
+- selected lessons
+- selected skills
+- supporting source references
+- provenance
+- last-validation dates where applicable
+- open conflicts
+- unresolved questions
+- missing information
+- retrieval rationale
+
+Each selected item should have an explainable reason for inclusion.
+
+## 12. ChatGPT and Codex Usage Model
+
+Document the intended user experience clearly.
+
+### ChatGPT role
+
+ChatGPT should be treated primarily as:
+
+“Ask my harness.”
+
+Typical use cases:
+
+- project recall
+- project status
+- decision explanations
+- learning using project context
+- comparing previous incidents
+- research synthesis
+- architecture explanation
+
+Example user request:
+
+“Use my Personal AI OS repository as the source of truth. Tell me why we chose Workload Identity for Elastic Runners.”
+
+### Codex role
+
+Codex should be treated primarily as:
+
+“Work through my harness.”
+
+Typical use cases:
+
+- execute repository-native tasks
+- ingest project material
+- run harness validation
+- modify code
+- update skills
+- update project state
+- perform deterministic operations
+- test changes
+- capture learnings
+
+Example user request:
+
+“Read AGENTS.md, reconstruct Elastic Runners context, and continue from the current next action. Verify changes before updating memory.”
+
+Document both workflows in the README.
+
+## 13. Harness Execution Model
+
+Document clearly that:
+
+- GitHub stores the repository.
+- Codex reads the repository and can execute the local harness in its workspace.
+- `tools/harness.py` is a deterministic control-plane CLI.
+- `tools/harness.py` is not the AI reasoning engine.
+- Codex provides semantic reasoning.
+- Python executes `harness.py`.
+- GitHub does not automatically execute `harness.py`.
+- ChatGPT GitHub access does not imply access to the user's local Windows shell.
+
+Add an architecture diagram showing:
+
+User
+→ ChatGPT or Codex
+→ Personal AI OS repository
+→ AGENTS.md
+→ Librarian
+→ Context Package
+→ Skill
+→ Codex reasoning
+→ deterministic harness/tools
+→ verification
+→ reflection
+→ canonical memory
+→ Git
+
+## 14. Harness Code Organization
+
+Preserve the external CLI interface around:
+
+`tools/harness.py`
+
+but refactor internally if required so the file does not become an unmaintainable monolith.
+
+A preferred internal structure is something conceptually similar to:
+
+`tools/harness.py`
+
+plus internal modules for:
+
+- memory
+- ingest
+- conflicts
+- sources
+- validation
+- routing
+- retrieval
+- project views
+- transactions
+- security
+
+Do not refactor V0.1 code only for style.
+
+Refactor only where necessary to safely support V2.0.
+
+All existing behavior and tests must continue to work.
+
+## 15. Ingestion Preview
+
+The preview should report something similar to:
+
+- files discovered
+- supported files
+- unsupported files
+- duplicates
+- potential secrets
+- new sources
+- candidate project changes
+- candidate decisions
+- candidate concepts
+- candidate incidents
+- candidate lessons
+- potential skill candidates
+- conflicts
+- unresolved items
+- project-view changes
+- planned repository writes
+
+No canonical state may change during preview.
+
+## 16. Approval Boundary
+
+`--apply` must remain explicit.
+
+Preview:
+
+`python tools/harness.py ingest inbox/elastic-runners`
+
+Apply:
+
+`python tools/harness.py ingest inbox/elastic-runners --apply`
+
+For consequential conflict resolution, continue using explicit human-reviewed resolution.
+
+Do not let ingestion automatically choose between conflicting canonical facts.
+
+## 17. Secret Handling
+
+Before persistence, scan textual content for obvious secrets including:
+
+- private keys
+- GitHub tokens
+- OpenAI/API keys
+- passwords
+- access tokens
+- client secrets
+- likely kubeconfig credentials
+- other obvious credential patterns
+
+Potential secrets must block or quarantine the affected source.
+
+The report must clearly identify the file and reason.
+
+Do not persist secret values into canonical memory, project views, audit output, or logs.
+
+## 18. Retrieval Commands
+
+Add or extend deterministic CLI capabilities so the harness can help agents retrieve context.
+
+Design a command conceptually similar to:
+
+`python tools/harness.py context "Continue Elastic Runners Workload Identity"`
+
+The command should return structured candidate context rather than a prose answer.
+
+It should be deterministic where practical and remain advisory.
+
+Codex then reads the returned context plus source material and performs semantic reasoning.
+
+Do not pretend deterministic keyword routing is semantic understanding.
+
+## 19. Fresh-Agent Continuation
+
+V2.0 must pass an independent fresh-agent test.
+
+A new Codex session should be able to enter the repository, read only the repository instructions, and respond correctly to:
+
+“Continue my Elastic Runners project from where we left off.”
+
+The fresh agent should be able to determine:
+
+- which project is meant
+- what is known
+- what is uncertain
+- what decisions matter
+- which previous incidents matter
+- which skill is relevant
+- what the next action is
+- what needs verification before proceeding
+
+It must not rely on the original conversation that created the repository.
+
+## 20. Evaluations
+
+Add deterministic and agent-assisted evaluations covering at minimum:
+
+1. Inbox discovery.
+2. Project detection.
+3. Duplicate detection.
+4. Secret detection.
+5. Chat classification.
+6. User statement vs assistant suggestion separation.
+7. Explicit decision extraction.
+8. Correction handling.
+9. Incident extraction.
+10. Lesson extraction.
+11. Concept extraction.
+12. Canonical project update.
+13. Contradiction detection.
+14. Preview-only safety.
+15. Apply behavior.
+16. Source preservation.
+17. Source manifest integrity.
+18. Project-space generation.
+19. Context retrieval.
+20. Unrelated-context rejection.
+21. Open-conflict surfacing.
+22. Fresh-agent project continuation.
+23. All V0.1 tests remain passing.
+
+Evaluation fixtures should include realistic Elastic Runners examples.
+
+## 21. Elastic Runners Demonstration
+
+Use Elastic Runners as the primary V2.0 end-to-end demonstration.
+
+The demonstration should show:
+
+Input:
+
+mixed Elastic Runner project material placed in:
+
+`inbox/elastic-runners/`
+
+Then:
+
+1. Preview ingestion.
+2. Show source discovery.
+3. Show duplicate handling.
+4. Show classification.
+5. Show candidate canonical records.
+6. Show at least one decision.
+7. Show at least one incident.
+8. Show at least one lesson.
+9. Show project-state updates.
+10. Show project-space generation.
+11. Show context retrieval.
+12. Start a fresh-agent test.
+13. Ask the fresh agent to continue Elastic Runners.
+14. Verify that it reconstructs the project without relying on prior chat context.
+
+## 22. Do Not Build Yet
+
+Do not introduce the following in V2.0 unless a deterministic evaluation proves they are required:
+
+- vector database
+- embedding service
+- Azure AI Search
+- PostgreSQL
+- cloud database
+- Kubernetes deployment
+- web UI
+- autonomous background agent fleet
+- event-driven cloud architecture
+- large multi-agent system
+- external scheduler
+- cloud-hosted RAG system
+
+Prefer plain files, schemas, local Python, Git, deterministic search, Codex, and existing repository primitives.
+
+## 23. Preservation Requirements
+
+Do not remove or weaken:
+
+- existing memory schema
+- revision history
+- conflict behavior
+- source provenance
+- secret checks
+- transaction safety
+- recovery behavior
+- reflection model
+- skill architecture
+- V0.1 acceptance evidence
+- existing audit records
+- existing tests
+
+V2.0 must be an extension of V0.1, not a rewrite.
+
+## 24. Versioning
+
+Update harness versioning appropriately.
+
+Preserve V0.1 history and acceptance documentation.
+
+Create:
+
+- V2.0 architecture documentation
+- V2.0 implementation plan
+- V2.0 acceptance report
+- V2.0 migration notes
+- V2.0 known limitations
+
+Clearly distinguish implemented capabilities from future ideas.
+
+## 25. Implementation Process
+
+Before changing code:
+
+1. Read `AGENTS.md`.
+2. Read the current V0.1 acceptance report.
+3. Read `docs/memory.md`.
+4. Inspect `tools/harness.py`.
+5. Inspect `harness.json`.
+6. Inspect all existing tests.
+7. Run the complete V0.1 test suite.
+8. Record the baseline.
+9. Produce the proposed V2.0 architecture.
+10. Produce the proposed repository tree.
+11. Identify which V0.1 components will be reused unchanged.
+12. Identify required migrations.
+13. Only then begin implementation.
+
+Implement V2.0 incrementally.
+
+After each substantial change:
+
+- run V0.1 tests
+- run new V2 tests
+- validate repository state
+- inspect unintended changes
+- preserve clean transaction state
+
+Do not report completion merely because code was written.
+
+Completion requires evaluation evidence.
+
+## 26. V2.0 Acceptance Criteria
+
+V2.0 is complete only when all of the following are true:
+
+1. All V0.1 tests still pass.
+2. New V2.0 tests pass.
+3. `inbox/<project-id>/` exists as the main user-facing intake surface.
+4. Mixed Elastic Runners material can be discovered.
+5. Original sources are preserved with provenance.
+6. Duplicate sources are detected.
+7. Obvious secrets are blocked.
+8. Codex/Librarian can semantically classify candidate knowledge.
+9. Candidate knowledge can be validated using existing V0.1 rules.
+10. Contradictory claims generate conflicts rather than silent replacement.
+11. Preview mode makes no canonical changes.
+12. Apply mode performs transactional writes.
+13. Human-readable Elastic Runners Project Space is generated.
+14. Context retrieval identifies relevant Elastic Runners knowledge without loading unrelated projects.
+15. ChatGPT-facing usage is documented.
+16. Codex-facing usage is documented.
+17. A fresh Codex session can reconstruct and continue Elastic Runners.
+18. The final acceptance report includes evidence, not only implementation claims.
+19. Repository validation passes.
+20. Working tree is clean after accepted implementation commits.
+
+## 27. Final Acceptance Report
+
+At completion, produce a V2.0 acceptance report containing:
+
+- final architecture
+- final repository tree
+- changed components
+- unchanged V0.1 components
+- ingestion lifecycle
+- librarian workflow
+- source-preservation model
+- canonical-memory distribution model
+- context retrieval design
+- ChatGPT usage flow
+- Codex usage flow
+- test counts
+- test results
+- Elastic Runners end-to-end demo
+- fresh-agent evaluation
+- security behavior
+- conflict example
+- duplicate example
+- secret-detection example
+- known limitations
+- deferred capabilities
+- recommended next version
+
+Do not claim a feature works unless it has been tested.
+
+If something cannot be implemented or verified safely, record the blocker and continue implementing all independent requirements.
+
+The final V2.0 user experience should be:
+
+1. I put project data into `inbox/<project>/`.
+2. I tell Codex: “Ingest <project>.”
+3. Codex runs a preview.
+4. I review the proposed changes.
+5. I approve application.
+6. The harness preserves sources and updates canonical project knowledge.
+7. Later I can ask ChatGPT questions using the GitHub repository as the source of truth.
+8. Later I can ask Codex to continue the project from the stored state.
+9. The repository, not any single model session, remains the durable memory.
+10. The more verified work I perform, the more useful the harness becomes.

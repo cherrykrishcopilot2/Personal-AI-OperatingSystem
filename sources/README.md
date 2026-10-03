@@ -1,5 +1,11 @@
 # Source register
 
+## 2026-10-03: V2 contract and project sources
+
+- `2026-10-03-v2-request.txt`: exact supplied V2 requirements, adopted for repository implementation/evaluation; no V2 push or live cloud authorization.
+- `projects/elastic-runners/manifest.json`: hashes, originals, provenance, classification, import dates and derived references for five synthetic sources. These establish no actual implementation facts.
+- Lifecycle/review: `../docs/librarian.md`, `../docs/architecture-v2.md`. Inbox files are noncanonical/ignored and retained locally; approved originals are preserved byte-for-byte separately from derived typed JSON.
+
 ## 2026-10-03: direct V0.1 build request
 
 - `2026-10-03-v0.1-request.txt`: exact repository copy of the user attachment requesting this harness. Source status: user-confirmed requirements; last validated 2026-10-03 by reading the attachment and preserving its contents. It confirms the build objective, not identity, role, or mastery.

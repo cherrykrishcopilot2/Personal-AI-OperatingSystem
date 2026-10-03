@@ -21,6 +21,8 @@ This repository is the user's portable system of record. Start with the outcome,
 - `.agents/skills/technical-learning/SKILL.md`: explanation, retrieval practice, concept assessment.
 - `.agents/skills/technical-research/SKILL.md`: technical research and architecture decisions.
 - `tools/harness.py`, `evals/README.md`: exact operations and verification.
+- `docs/librarian.md`, `docs/architecture-v2.md`, `plans/v2.md`: inbox review, sources, project views and V2 progress.
+- `inbox/<project-id>/`: mixed noncanonical material; preview `ingest` before reviewed `--apply`; `context "<goal>"` retrieves scoped evidence.
 - `docs/reflection.md`, `reflections/records/`: capture memory, skill, tool, automation candidate, or nothing.
 - `memory/conflicts/`, `memory/history/`: unsettled claims and prior revisions.
 - `memory/conversation-journal.md`: dated user statements and recording scope; distinguish quoted source text from confirmed facts.

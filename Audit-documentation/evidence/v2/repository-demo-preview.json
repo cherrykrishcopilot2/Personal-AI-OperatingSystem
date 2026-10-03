@@ -1,0 +1,274 @@
+{
+  "applied": false,
+  "blocked": [
+    {
+      "input_path": "inbox/elastic-runners/screenshot.png",
+      "reason": "Binary extraction and secret review required; no OCR/Office extraction is configured",
+      "status": "blocked"
+    }
+  ],
+  "boundary": "Semantic labels are reviewed proposals; exact checks do not prove attribution or real deployment state.",
+  "classifications": [
+    {
+      "classifications": [
+        {
+          "evidence": "Synthetic meeting note: validate the federated subject before claiming authentication recovery. No live verification result is available.",
+          "label": "hypothetical_example",
+          "rationale": "Explicit synthetic supporting document/config/diagnostic evidence; no actual implementation is asserted"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-124b51cd263e801be30d32a3030125e35850cdbfa64064839f81cb5d74dee5bd"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "User: I choose Workload Identity rather than a stored client secret for the runner's cloud authentication. Revisit if the target platform cannot issue the required identity tokens.",
+          "label": "user_decision",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Assistant: I recommend installing every runner in the default namespace.",
+          "label": "assistant_recommendation",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: Do not adopt that namespace recommendation; namespace selection is still unresolved.",
+          "label": "user_statement",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: The example project is in identity validation; the next action is to verify the service account annotation and federated subject against a redacted configuration snapshot.",
+          "label": "user_statement",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Tool: The synthetic authentication attempt failed: token subject did not match the configured federated subject. No production access was attempted.",
+          "label": "tool_output",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Assistant: A federated identity subject must match the workload's service-account identity; this is conceptual context, not proof that a cluster is configured correctly.",
+          "label": "assistant_explanation",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: The reusable lesson from this example is to compare issuer, subject and audience before retrying authentication. This observation applies to federation mismatches, not every authentication failure.",
+          "label": "user_statement",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Quoted article: A large fleet might benefit from a centralized credential service.",
+          "label": "quoted_source",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Hypothetical: Suppose the runners were deployed successfully last month; this is not a reported event.",
+          "label": "hypothetical_example",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Speculation: The failure could involve a stale identity configuration; evidence is missing.",
+          "label": "unresolved_speculation",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Command: simulated validation exited 1; token subject mismatch.",
+          "label": "command_output",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: Confirmed for this example: the runner controller is ARC on Kubernetes.",
+          "label": "user_confirmed_fact",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: Correction in this example: the actual issuer is unknown; preserve earlier speculative wording until reviewed.",
+          "label": "user_correction",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "# Example architecture\n\nSynthetic demonstration: GitHub Actions Runner Controller schedules ephemeral runners on Kubernetes. Workload Identity is a reviewed fixture decision. Cluster name, subscription, tenant, issuer, namespace and successful live authentication are unknown.",
+          "label": "hypothetical_example",
+          "rationale": "Explicit synthetic supporting document/config/diagnostic evidence; no actual implementation is asserted"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-3eff03d0da8a3a9f3ab4f5805aa5c018ce0bfd30656b4ef3a0f87e9c8da5c7d8"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "{\"fixture\": true, \"level\": \"ERROR\", \"message\": \"Federated subject mismatch; simulated result only\"}",
+          "label": "hypothetical_example",
+          "rationale": "Explicit synthetic supporting document/config/diagnostic evidence; no actual implementation is asserted"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-5aec8f2c3845f54faa5a30c81acd5588a0ba3b2160fad2d274d9b6ca4f62f3cc"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "# Synthetic redacted configuration, not a deployment manifest.\nkind: ServiceAccount\nmetadata:\n  name: example-runner\n  annotations:\n    identity-review: pending",
+          "label": "hypothetical_example",
+          "rationale": "Explicit synthetic supporting document/config/diagnostic evidence; no actual implementation is asserted"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-7ef16e762e01a7541fbac9e9522c568aad26669417cde0ba4e013e4ec8f3109a"
+    }
+  ],
+  "conflicts": [],
+  "duplicates": [
+    {
+      "input_path": "inbox/elastic-runners/architecture.md",
+      "source_id": "src-3eff03d0da8a3a9f3ab4f5805aa5c018ce0bfd30656b4ef3a0f87e9c8da5c7d8"
+    },
+    {
+      "input_path": "inbox/elastic-runners/chat.md",
+      "source_id": "src-3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1"
+    },
+    {
+      "input_path": "inbox/elastic-runners/diagnostic.json",
+      "source_id": "src-5aec8f2c3845f54faa5a30c81acd5588a0ba3b2160fad2d274d9b6ca4f62f3cc"
+    },
+    {
+      "input_path": "inbox/elastic-runners/imperfect/nested/duplicate-chat.md",
+      "source_id": "src-3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1"
+    },
+    {
+      "input_path": "inbox/elastic-runners/meeting.txt",
+      "source_id": "src-124b51cd263e801be30d32a3030125e35850cdbfa64064839f81cb5d74dee5bd"
+    },
+    {
+      "input_path": "inbox/elastic-runners/runner.yaml",
+      "source_id": "src-7ef16e762e01a7541fbac9e9522c568aad26669417cde0ba4e013e4ec8f3109a"
+    }
+  ],
+  "files": [
+    "sources/projects/elastic-runners/manifest.json"
+  ],
+  "files_discovered": [
+    {
+      "input_path": "inbox/elastic-runners/architecture.md",
+      "reason": null,
+      "sha256": "3eff03d0da8a3a9f3ab4f5805aa5c018ce0bfd30656b4ef3a0f87e9c8da5c7d8",
+      "source_id": "src-3eff03d0da8a3a9f3ab4f5805aa5c018ce0bfd30656b4ef3a0f87e9c8da5c7d8",
+      "status": "supported"
+    },
+    {
+      "input_path": "inbox/elastic-runners/chat.md",
+      "reason": null,
+      "sha256": "3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1",
+      "source_id": "src-3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1",
+      "status": "supported"
+    },
+    {
+      "input_path": "inbox/elastic-runners/diagnostic.json",
+      "reason": null,
+      "sha256": "5aec8f2c3845f54faa5a30c81acd5588a0ba3b2160fad2d274d9b6ca4f62f3cc",
+      "source_id": "src-5aec8f2c3845f54faa5a30c81acd5588a0ba3b2160fad2d274d9b6ca4f62f3cc",
+      "status": "supported"
+    },
+    {
+      "input_path": "inbox/elastic-runners/imperfect/nested/duplicate-chat.md",
+      "reason": null,
+      "sha256": "3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1",
+      "source_id": "src-3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1",
+      "status": "supported"
+    },
+    {
+      "input_path": "inbox/elastic-runners/meeting.txt",
+      "reason": null,
+      "sha256": "124b51cd263e801be30d32a3030125e35850cdbfa64064839f81cb5d74dee5bd",
+      "source_id": "src-124b51cd263e801be30d32a3030125e35850cdbfa64064839f81cb5d74dee5bd",
+      "status": "supported"
+    },
+    {
+      "input_path": "inbox/elastic-runners/runner.yaml",
+      "reason": null,
+      "sha256": "7ef16e762e01a7541fbac9e9522c568aad26669417cde0ba4e013e4ec8f3109a",
+      "source_id": "src-7ef16e762e01a7541fbac9e9522c568aad26669417cde0ba4e013e4ec8f3109a",
+      "status": "supported"
+    },
+    {
+      "input_path": "inbox/elastic-runners/screenshot.png",
+      "reason": "Binary extraction and secret review required; no OCR/Office extraction is configured",
+      "status": "blocked"
+    },
+    {
+      "input_path": "inbox/elastic-runners/unsupported.bin",
+      "reason": "Unsupported file type",
+      "status": "unsupported"
+    }
+  ],
+  "new_sources": [],
+  "outcomes": [],
+  "project": "elastic-runners",
+  "project_views": [
+    "projects/elastic-runners/README.md",
+    "projects/elastic-runners/architecture.md",
+    "projects/elastic-runners/current-state.md",
+    "projects/elastic-runners/decisions.md",
+    "projects/elastic-runners/incidents.md",
+    "projects/elastic-runners/lessons.md",
+    "projects/elastic-runners/next-actions.md",
+    "projects/elastic-runners/open-questions.md",
+    "projects/elastic-runners/source-index.md",
+    "projects/elastic-runners/timeline.md"
+  ],
+  "questions": [
+    "What is the actual current implementation state and desired outcome?",
+    "Which redacted cluster/identity configuration and verification evidence are available?"
+  ],
+  "skill_candidates": [
+    "Consider an identity preflight procedure only after actual evidence validates its reuse"
+  ],
+  "supported": 6,
+  "unresolved": [
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-124b51cd263e801be30d32a3030125e35850cdbfa64064839f81cb5d74dee5bd"
+    },
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1"
+    },
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-3eff03d0da8a3a9f3ab4f5805aa5c018ce0bfd30656b4ef3a0f87e9c8da5c7d8"
+    },
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-5aec8f2c3845f54faa5a30c81acd5588a0ba3b2160fad2d274d9b6ca4f62f3cc"
+    },
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-7ef16e762e01a7541fbac9e9522c568aad26669417cde0ba4e013e4ec8f3109a"
+    }
+  ],
+  "unsupported": [
+    {
+      "input_path": "inbox/elastic-runners/unsupported.bin",
+      "reason": "Unsupported file type",
+      "status": "unsupported"
+    }
+  ]
+}

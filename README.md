@@ -1,4 +1,4 @@
-# Personal AI OS V0.1
+# Personal AI OS V2.0
 
 A local-first execution harness for Codex, backed by files you own: persistent context, reusable procedures, deterministic operations, verification, and learning capture. No background agent or API key is required.
 
@@ -26,6 +26,45 @@ flowchart TB
 This is the user's adopted Personal AGI vision. In V0.1 the harness is Codex plus this repository; feedback becomes reviewed, verified capture. Compounding means future tasks reuse accumulated memory, procedures, and tools. The [detailed architecture diagrams](docs/architecture.md#detailed-execution-and-learning-flow) show goals/routing, source selection, the three skills, exact tools, verification, capture categories, revision/conflict handling, recoverable writes, and UIER evidence. Keep this vision and those implementation diagrams aligned when the harness changes.
 
 ## Start
+
+V2 adds a project inbox, preserved sources/manifests, Librarian candidates, generated Project Spaces and scoped Context Packages. V0.1 memory/history/conflict/reflection guarantees and starter skills remain. Read the [detailed V2 Mermaid architecture](docs/architecture-v2.md), [Librarian](docs/librarian.md), [migration](docs/migration-v2.md), [limits](docs/limitations-v2.md) and [linked tasks](Audit-documentation/task14.md).
+
+## Ask my harness — ChatGPT
+
+```mermaid
+flowchart LR
+    User[User] --> App[ChatGPT or Codex]
+    App --> Repo[Owned repository]
+    Repo --> Rules[AGENTS.md]
+    Rules --> Librarian[Codex Librarian]
+    Librarian --> Context[Scoped Context Package]
+    Context --> Skill[Relevant skill]
+    Skill --> Reasoning[Codex reasoning]
+    Reasoning --> Code[Python harness and tools]
+    Code --> Verify[Verification]
+    Verify --> Reflect[Reflection]
+    Reflect --> Memory[Typed canonical memory]
+    Memory --> Git[Git]
+    Git -.-> Repo
+```
+
+Use the repository for project recall/status, decision explanations, learning, incident comparison, research and architecture. Example: "Read AGENTS.md and the Elastic Runners Project Space. Explain why Workload Identity was chosen; distinguish actual decisions from examples and cite dates." Provide repository access or selected files/Context Package. GitHub stores the record; it does not execute Python. ChatGPT GitHub access does not imply access to this Windows shell. No new connector is established by these instructions.
+
+## Work through my harness — Codex
+
+Put material in `inbox/elastic-runners/` and say: "Read AGENTS.md and docs/librarian.md. Organize this inbox, prepare the review and show proposed changes." Codex reasons about meaning; Python performs exact operations. Review before authorizing apply. Then ask: "Reconstruct Elastic Runners context and continue its next action; verify before updating memory."
+
+```sh
+python tools/harness.py ingest inbox/elastic-runners
+python tools/harness.py ingest inbox/elastic-runners --review path/to/librarian-review.json
+python tools/harness.py ingest inbox/elastic-runners --review path/to/librarian-review.json --apply
+python tools/harness.py context "Continue my Elastic Runners Workload Identity implementation"
+python tools/harness.py validate
+```
+
+Without a review, apply preserves safe sources as unresolved and derives no facts. Conflicts remain proposals until explicit resolution. Views are navigation; typed JSON is authoritative. The Elastic demonstration is synthetic, not live configuration. This build connects repository-native components only.
+
+## Startup checks
 
 Open this repository as a Codex project. Start with a concrete outcome and success condition; AGENTS.md maps deeper sources. The CLI needs Python 3.10+ and no third-party packages. From the repository root:
 

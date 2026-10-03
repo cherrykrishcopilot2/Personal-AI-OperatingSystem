@@ -1,0 +1,8 @@
+{
+  "project_id": "elastic-runners", "title": "Elastic Runners",
+  "aliases": ["elastic-runners", "Elastic Runners"], "domain": "ARC/Kubernetes",
+  "questions": ["What is the current implementation state and desired outcome?"],
+  "next_actions": ["Review the inbox and prepare hash-bound source classifications."],
+  "skills": [".agents/skills/devops-troubleshooting/SKILL.md"],
+  "skill_candidates": [], "sources": []
+}

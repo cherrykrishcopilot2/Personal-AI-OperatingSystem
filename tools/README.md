@@ -5,6 +5,8 @@
 | Command | Purpose |
 | --- | --- |
 | route | Advisory keyword skill/context/memory retrieval plus open conflicts |
+| ingest | Project inbox discovery/scan/hash/deduplication; preview default, reviewed transactional apply via explicit flag |
+| context | Literal project aliases and scoped metadata; provenance, dates, conflicts, uncertainty, skills and next actions |
 | validate | Required structure, skills/resources, memory/history, capture references, exact-key consistency, heuristic secret scan |
 | memory | Preview/apply a schema-valid record with revision/conflict rules |
 | capture | Preview/apply a reflection and classified reusable output |

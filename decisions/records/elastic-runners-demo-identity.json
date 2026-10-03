@@ -1,0 +1,18 @@
+{
+  "claims": {
+    "elastic-runners.identity.choice": "Workload Identity"
+  },
+  "content": "SYNTHETIC EXAMPLE. Choose Workload Identity over stored client credentials; revisit if token issuance is unsupported. The assistant default-namespace recommendation was not adopted.",
+  "id": "elastic-runners-demo-identity",
+  "last_validated": null,
+  "recorded_on": "2026-10-03",
+  "revision": 1,
+  "source": {
+    "date": "2026-10-03",
+    "ref": "sources/projects/elastic-runners/chats/src-3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1",
+    "status": "example"
+  },
+  "status": "example",
+  "title": "Example Workload Identity decision",
+  "type": "decisions"
+}

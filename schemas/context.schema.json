@@ -1,0 +1,17 @@
+{
+  "title": "Advisory project Context Package v1", "type": "object", "additionalProperties": false,
+  "required": ["original_goal", "interpreted_goal", "detected_project", "detected_domain", "project_state", "architecture", "decisions", "incidents", "concepts", "lessons", "skills", "sources", "open_conflicts", "unresolved_questions", "missing_information", "next_actions", "retrieval_rationale", "omitted", "advisory"],
+  "properties": {
+    "original_goal": {"type": "string", "minLength": 1}, "interpreted_goal": {"type": "string", "minLength": 1},
+    "detected_project": {"type": ["string", "null"]}, "detected_domain": {"type": "string"},
+    "project_state": {"type": "array"}, "decisions": {"type": "array"}, "incidents": {"type": "array"},
+    "architecture": {"type": "array"},
+    "concepts": {"type": "array"}, "lessons": {"type": "array"}, "skills": {"type": "array"},
+    "sources": {"type": "array"}, "open_conflicts": {"type": "array"},
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}},
+    "missing_information": {"type": "array", "items": {"type": "string"}},
+    "next_actions": {"type": "array", "items": {"type": "string"}},
+    "retrieval_rationale": {"type": "array", "items": {"type": "string"}},
+    "omitted": {"type": "object"}, "advisory": {"type": "string"}
+  }
+}

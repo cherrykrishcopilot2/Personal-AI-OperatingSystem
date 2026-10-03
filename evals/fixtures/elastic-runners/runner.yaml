@@ -1,0 +1,6 @@
+# Synthetic redacted configuration, not a deployment manifest.
+kind: ServiceAccount
+metadata:
+  name: example-runner
+  annotations:
+    identity-review: pending

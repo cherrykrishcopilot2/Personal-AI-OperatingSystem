@@ -1,0 +1,22 @@
+{
+  "id": "v2-build-reflection", "date": "2026-10-03",
+  "goal": "Extend Personal AI OS with reviewed project intake and scoped context while retaining V0.1",
+  "result": "Independent source review found and rechecked supporting-source/context and architecture omissions",
+  "verification": ["Audit-documentation/evidence/v2/evaluation.json", "Audit-documentation/evidence/v2/fresh-agent.md"],
+  "entries": [
+    {"category": "memory", "rationale": "Reusable verified local retrieval lesson",
+      "record": {
+        "id": "v2-supporting-source-retrieval", "type": "lessons", "title": "Retain supporting evidence without derived records",
+        "status": "verified", "recorded_on": "2026-10-03", "revision": 1,
+        "source": {"ref": "Audit-documentation/evidence/v2/fresh-agent.md", "date": "2026-10-03", "status": "verified"},
+        "last_validated": {"date": "2026-10-03", "evidence": "Independent agent found omitted supporting evidence; reread and recheck confirmed corrected retrieval and source excerpts"},
+        "claims": {"personal-ai-os.retrieval.supporting_sources": "Include relevant project sources even when they have no derived memory record"},
+        "content": "Independent source reading found architecture/configuration/meeting/diagnostic evidence omitted when retrieval selected only sources with derived records. Context now retains reviewed supporting sources and architecture metadata; views quote bounded source excerpts with provenance. Evidence proves local fixture reconstruction, not deployment success or universal semantic relevance. Read originals when excerpts/caps omit needed detail."
+      }
+    },
+    {"category": "tool", "artifact": "tools/intake.py", "rationale": "Tested exact intake, hashes, manifests and planning"},
+    {"category": "tool", "artifact": "tools/project_context.py", "rationale": "Tested scoped context and project navigation"},
+    {"category": "automation_candidate", "trigger": "After a human adds project inbox evidence", "rationale": "Potential future review reminder only; no schedule/watcher created"},
+    {"category": "nothing", "rationale": "Do not promote fixture incidents or unknown cluster details into real user facts"}
+  ]
+}

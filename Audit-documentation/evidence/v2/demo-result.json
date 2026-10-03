@@ -1,0 +1,24 @@
+{
+  "blocked": 1,
+  "boundary": "Synthetic fixture; no live deployment/recovery or new actual project decisions",
+  "candidate_types": [
+    "projects",
+    "decisions",
+    "incidents",
+    "lessons",
+    "concepts"
+  ],
+  "duplicates": 1,
+  "preview_unchanged": true,
+  "records": 6,
+  "repeat_writes": 0,
+  "sources": 5,
+  "validation": {
+    "memory_records": 14,
+    "open_conflicts": 0,
+    "secret_scan": "heuristic; review Git diff before committing",
+    "skills": 3,
+    "status": "passed",
+    "text_files_scanned": 137
+  }
+}

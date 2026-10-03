@@ -1,0 +1,17 @@
+[
+  {
+    "source": "C:\\Users\\chara\\Documents\\ChatGPT\\Personal-AI-OperatingSystem\\Audit-documentation\\task8.md",
+    "destination": "C:\\Users\\chara\\Documents\\ChatGPT\\Personal-AI-OperatingSystem\\Audit-documentation\\evidence\\v2\\pre-pull\\task8.md",
+    "sha256": "23FE5082EE6AA0176D6D54EF94897E4E50E34BB42C4E9A1C1261C430573D5646"
+  },
+  {
+    "source": "C:\\Users\\chara\\Documents\\ChatGPT\\Personal-AI-OperatingSystem\\Audit-documentation\\task9.md",
+    "destination": "C:\\Users\\chara\\Documents\\ChatGPT\\Personal-AI-OperatingSystem\\Audit-documentation\\evidence\\v2\\pre-pull\\task9.md",
+    "sha256": "AF9ADC05ACD8E99DC307C1A342CA0B214D6049E83C762902E1DB96BFD24037E0"
+  },
+  {
+    "source": "C:\\Users\\chara\\Documents\\ChatGPT\\Personal-AI-OperatingSystem\\Audit-documentation\\task10.md",
+    "destination": "C:\\Users\\chara\\Documents\\ChatGPT\\Personal-AI-OperatingSystem\\Audit-documentation\\evidence\\v2\\pre-pull\\task10.md",
+    "sha256": "FC8D220A4BDA0899D427DF179C86B1B5EAED96B1C8A0DBE8861FF4034AC2469E"
+  }
+]

@@ -12,6 +12,11 @@ import re
 import sys
 import tempfile
 import uuid
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import intake
+import project_context
 
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = ('projects', 'decisions', 'concepts', 'incidents', 'lessons')
@@ -21,6 +26,9 @@ SECRET_PATTERNS = (
     r'\b(?:ghp_|github_pat_)[A-Za-z0-9_]{20,}',
     r'\bsk-[A-Za-z0-9_-]{20,}',
     r'(?i)(?:password|api_key|access_token|client_secret)\s*[=:]\s*["\']?[A-Za-z0-9+/=_-]{12,}',
+    r'(?i)(?:password|api[-_]?key|access[-_]?token|client[-_]?secret|aws_secret_access_key)\s*[=:]\s*["\']?[^\s"\'<>]{4,}',
+    r'(?i)(?:client-key-data|client-certificate-data|authorization|token)\s*:\s*["\']?(?:Bearer\s+)?[A-Za-z0-9+/=_-]{16,}',
+    r'\bAKIA[A-Z0-9]{16}\b',
 )
 
 
@@ -189,6 +197,18 @@ def atomic_write(path, text):
             os.unlink(name)
 
 
+def atomic_write_bytes(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix='.write-', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(content)
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
 @contextmanager
 def locked(root):
     lock = root / '.harness.lock'
@@ -204,7 +224,7 @@ def locked(root):
         lock.unlink(missing_ok=True)
 
 
-def commit(root, changes):
+def commit(root, changes, validate=None):
     journal = root / '.harness-transaction.json'
     require(not journal.exists(), 'Interrupted transaction: run recover before writing')
     originals = {}
@@ -215,7 +235,12 @@ def commit(root, changes):
     atomic_write(journal, encode(originals))
     try:
         for relative, value in changes.items():
-            atomic_write(safe_path(root, relative), encode(value))
+            if isinstance(value, bytes):
+                atomic_write_bytes(safe_path(root, relative), value)
+            else:
+                atomic_write(safe_path(root, relative), value if isinstance(value, str) else encode(value))
+        if validate:
+            validate()
     except BaseException:
         restore(root, originals)
         journal.unlink()
@@ -229,7 +254,7 @@ def restore(root, originals):
         if content is None:
             path.unlink(missing_ok=True)
         else:
-            atomic_write(path, base64.b64decode(content).decode('utf-8-sig'))
+            atomic_write_bytes(path, base64.b64decode(content, validate=True))
 
 
 def resolve(root, conflict_id, choice, reason):
@@ -380,9 +405,9 @@ def compare_options(path):
             'scope': 'Ranking reflects supplied assumptions; confirm constraints separately.'}
 
 
-def validate_repository(root):
+def validate_repository(root, allow_journal=False):
     config = load(root / 'harness.json')
-    required = config['required_files'] + config['context'] + [r['skill'] for r in config['routes']]
+    required = config['required_files'] + config.get('v2_required_files', []) + config['context'] + [r['skill'] for r in config['routes']]
     for relative in required:
         require(safe_path(root, relative).is_file(), f'Missing required file: {relative}')
     require(len((root / 'AGENTS.md').read_text(encoding='utf-8').splitlines()) <= 80,
@@ -434,14 +459,15 @@ def validate_repository(root):
         for outcome in outcomes:
             if 'path' in outcome:
                 require(safe_path(root, outcome['path']).is_file(), 'Missing captured artifact')
-    skipped = {'.git', '__pycache__', '.venv', '.harness.lock', '.harness-transaction.json'}
+    skipped = {'.git', '__pycache__', '.venv', 'inbox', '.harness.lock', '.harness-transaction.json'}
     scanned = 0
     for path in root.rglob('*'):
         if path.is_file() and not skipped.intersection(path.relative_to(root).parts):
             if path.suffix.lower() in ('.md', '.json', '.jsonl', '.txt', '.py', '.yaml', '.yml'):
                 check_secret(path.read_text(encoding='utf-8-sig'))
                 scanned += 1
-    require(not (root / '.harness-transaction.json').exists(), 'Interrupted transaction requires recovery')
+    intake.validate_projects(root, SimpleNamespace(**globals()))
+    require(allow_journal or not (root / '.harness-transaction.json').exists(), 'Interrupted transaction requires recovery')
     return {'status': 'passed', 'memory_records': len(ids), 'skills': len(config['routes']),
             'open_conflicts': sum(c['status'] == 'open' for _, c in conflict_list),
             'text_files_scanned': scanned, 'secret_scan': 'heuristic; review Git diff before committing'}
@@ -454,6 +480,9 @@ def main(argv=None):
     sub.add_parser('validate')
     sub.add_parser('recover', help='Roll back an interrupted multi-file transaction')
     p = sub.add_parser('route'); p.add_argument('goal')
+    p = sub.add_parser('context'); p.add_argument('goal'); p.add_argument('--project')
+    p = sub.add_parser('ingest'); p.add_argument('inbox')
+    p.add_argument('--review', type=Path); p.add_argument('--apply', action='store_true')
     p = sub.add_parser('memory'); p.add_argument('input', type=Path)
     p.add_argument('--expected-revision', type=int); p.add_argument('--apply', action='store_true')
     p = sub.add_parser('capture'); p.add_argument('input', type=Path); p.add_argument('--apply', action='store_true')
@@ -468,6 +497,18 @@ def main(argv=None):
             result = validate_repository(root)
         elif args.command == 'route':
             result = route(root, args.goal)
+        elif args.command == 'context':
+            result = project_context.context(root, args.goal, SimpleNamespace(**globals()), args.project)
+        elif args.command == 'ingest':
+            def ingestion_plan():
+                return intake.plan(root, args.inbox, SimpleNamespace(**globals()), args.review)
+            if args.apply:
+                with locked(root):
+                    changes, result = ingestion_plan()
+                    commit(root, changes, lambda: validate_repository(root, allow_journal=True))
+            else:
+                changes, result = ingestion_plan()
+            result.update(applied=args.apply, files=sorted(changes))
         elif args.command in ('log-summary', 'quiz-grade', 'compare'):
             result = {'log-summary': summarize_log, 'quiz-grade': grade_quiz,
                       'compare': compare_options}[args.command](args.input)
@@ -480,11 +521,14 @@ def main(argv=None):
         else:
             def plan():
                 if args.command == 'memory':
-                    return plan_memory(root, load(args.input), args.expected_revision)
-                if args.command == 'capture':
-                    return plan_capture(root, load(args.input))
-                changes = resolve(root, args.id, args.choice, args.reason)
-                return changes, {'action': 'resolve', 'id': args.id, 'choice': args.choice}
+                    changes, result = plan_memory(root, load(args.input), args.expected_revision)
+                elif args.command == 'capture':
+                    changes, result = plan_capture(root, load(args.input))
+                else:
+                    changes = resolve(root, args.id, args.choice, args.reason)
+                    result = {'action': 'resolve', 'id': args.id, 'choice': args.choice}
+                changes.update(intake.refresh(root, SimpleNamespace(**globals()), changes))
+                return changes, result
             if args.apply:
                 with locked(root):
                     changes, result = plan()
@@ -494,7 +538,7 @@ def main(argv=None):
             result['applied'] = args.apply
             result['files'] = sorted(changes)
         print(encode(result), end='')
-        return 2 if result.get('action') == 'conflict' or any(o.get('action') == 'conflict' for o in result.get('outcomes', [])) else 0
+        return 2 if result.get('action') == 'conflict' or result.get('conflicts') or any(o.get('action') == 'conflict' for o in result.get('outcomes', [])) else 0
     except (HarnessError, OSError, ValueError, KeyError, TypeError) as exc:
         print(f'ERROR: {exc}', file=sys.stderr)
         return 1

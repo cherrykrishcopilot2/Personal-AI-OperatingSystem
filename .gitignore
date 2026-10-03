@@ -24,3 +24,7 @@ __pycache__/
 credentials.json
 *.pfx
 *.p12
+
+# Noncanonical project intake; preserve only directory scaffolding.
+inbox/*/**
+!inbox/*/.gitkeep

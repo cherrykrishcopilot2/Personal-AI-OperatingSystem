@@ -1,0 +1,21 @@
+{
+  "claims": {
+    "personal-ai-os.retrieval.supporting_sources": "Include relevant project sources even when they have no derived memory record"
+  },
+  "content": "Independent source reading found architecture/configuration/meeting/diagnostic evidence omitted when retrieval selected only sources with derived records. Context now retains reviewed supporting sources and architecture metadata; views quote bounded source excerpts with provenance. Evidence proves local fixture reconstruction, not deployment success or universal semantic relevance. Read originals when excerpts/caps omit needed detail.",
+  "id": "v2-supporting-source-retrieval",
+  "last_validated": {
+    "date": "2026-10-03",
+    "evidence": "Independent agent found omitted supporting evidence; reread and recheck confirmed corrected retrieval and source excerpts"
+  },
+  "recorded_on": "2026-10-03",
+  "revision": 1,
+  "source": {
+    "date": "2026-10-03",
+    "ref": "Audit-documentation/evidence/v2/fresh-agent.md",
+    "status": "verified"
+  },
+  "status": "verified",
+  "title": "Retain supporting evidence without derived records",
+  "type": "lessons"
+}

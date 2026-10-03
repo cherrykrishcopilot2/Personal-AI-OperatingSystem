@@ -3,3 +3,7 @@
 sources/2026-10-03-v0.1-request.txt -text whitespace=-blank-at-eol,-blank-at-eof
 sources/2026-10-03-owned-intelligence-discussion.txt -text whitespace=-blank-at-eol,-blank-at-eof
 sources/2026-10-03-architecture-goal.txt -text whitespace=-blank-at-eol,-blank-at-eof
+sources/2026-10-03-v2-request.txt -text whitespace=-blank-at-eol,-blank-at-eof
+sources/projects/**/src-* -text whitespace=-blank-at-eol,-blank-at-eof
+# Preserve the hashed pre-pull draft backups, including their original EOF.
+Audit-documentation/evidence/v2/pre-pull/task*.md -text whitespace=-blank-at-eof
