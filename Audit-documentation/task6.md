@@ -33,4 +33,4 @@ Completed. Implementation is locally committed as `f9e699c`; audit closure and a
 
 ## Next task
 
-No requested work remains. Parent/index are closed; await the user's next request. V0.2 recommendations are documented but not scheduled or implemented by this goal.
+Build work is complete. The user subsequently authorized [task7: push to GitHub](task7.md). V0.2 recommendations remain documented, not scheduled or implemented by this goal.

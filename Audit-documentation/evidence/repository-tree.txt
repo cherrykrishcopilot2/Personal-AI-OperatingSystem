@@ -20,6 +20,7 @@ Audit-documentation/task3.md
 Audit-documentation/task4.md
 Audit-documentation/task5.md
 Audit-documentation/task6.md
+Audit-documentation/task7.md
 Chat Answer.txt
 Context from chat.txt
 README.md

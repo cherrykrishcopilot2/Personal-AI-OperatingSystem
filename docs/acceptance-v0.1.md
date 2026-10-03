@@ -4,6 +4,8 @@ Implemented and verified locally, 2026-10-03, Asia/Calcutta (IST). [Linked task 
 
 Local implementation commit: `f9e699c`. Audit closure and the source-attribute refinement are in the subsequent local commit reported in chat. No push was performed.
 
+Subsequent publication: the user explicitly requested push after this report. V0.1 through `b6f23f0` was pushed to GitHub `origin/main`; [task7](../Audit-documentation/task7.md) records authorization, errors/retry, and publication evidence. The original no-push statement above describes the build's local-delivery checkpoint.
+
 ## Architecture implemented
 
 Goal -> Router -> Context -> Skill -> Codex -> Tools -> Verification -> Memory -> Learning. The user-adopted owned-intelligence direction is mapped in [vision.md](vision.md). [Detailed Mermaid diagrams](architecture.md#detailed-execution-and-learning-flow) cover source-grounded execution, verification/retry/blocker paths, all five capture categories, conflict preservation/resolution, revision history, writer locking/journaling/recovery, and UIER evidence. README embeds an overview and links to the detailed maintained source.
