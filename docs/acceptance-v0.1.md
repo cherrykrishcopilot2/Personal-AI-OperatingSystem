@@ -2,6 +2,8 @@
 
 Implemented and verified locally, 2026-10-03, Asia/Calcutta (IST). [Linked task index](../Audit-documentation/INDEX.md), [execution history](../Audit-documentation/task1.md), [machine-readable evidence](../Audit-documentation/evidence/evaluation.json), and [skill walkthroughs](../Audit-documentation/evidence/skill-walkthrough.md).
 
+Local implementation commit: `f9e699c`. Audit closure and the source-attribute refinement are in the subsequent local commit reported in chat. No push was performed.
+
 ## Architecture implemented
 
 Goal -> Router -> Context -> Skill -> Codex -> Tools -> Verification -> Memory -> Learning. The user-adopted owned-intelligence direction is mapped in [vision.md](vision.md). [Detailed Mermaid diagrams](architecture.md#detailed-execution-and-learning-flow) cover source-grounded execution, verification/retry/blocker paths, all five capture categories, conflict preservation/resolution, revision history, writer locking/journaling/recovery, and UIER evidence. README embeds an overview and links to the detailed maintained source.
@@ -61,7 +63,7 @@ Existing root imported text files and unconfirmed context templates are preserve
 - Bundled Python 3.12.14 `-m py_compile tools/harness.py`: passed.
 - Initial `python -m unittest discover -s evals -p 'test_*.py' -v`: 31 passed, 5.179 seconds.
 - Later evaluation after strict JSON/broken-resource checks: **33 passed**, 5.382 seconds; seven evaluation commands passed. Exact stdout/stderr and arguments are saved in evaluation.json; the latest reproducible run may update timing/scan count.
-- Final regression after independent retrieval feedback: **34 tests passed**, eight evaluation commands passed. See saved latest evidence for exact timing/scan count.
+- Final regression after independent retrieval feedback: **34 tests passed in 7.061 seconds**, eight evaluation commands passed. See saved evidence for exact outputs/scan count.
 - `python tools/harness.py validate`: passed, seven memory records, three skills, zero open conflicts.
 - Three routing/helpers and capture preview: passed. Log result: 5 events, 2 errors on lines 3/4. Quiz: 1/2 correct, 50%. Comparison: 32/7 vs 20/7. Preview wrote no canonical record.
 - Writer lock, rollback on simulated disk failure, interrupted transaction recovery, stale revisions/conflicts, unknown schema fields, invalid dates/IDs/status, duplicate JSON keys/non-finite values, secret rejection without echoing matched content, unmanaged contradictory editor writes, and capture planning atomicity: passed.

@@ -28,4 +28,4 @@ Architecture/map implemented, all three routes work, and independent fresh-agent
 
 ## Next task
 
-[task3: memory](task3.md) and [task4: skills/tools](task4.md), followed by [task6: acceptance](task6.md).
+Completed successors: [task3: memory](task3.md), [task4: skills/tools](task4.md), and [task6: acceptance](task6.md). No further task is requested.

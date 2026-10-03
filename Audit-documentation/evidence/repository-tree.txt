@@ -4,6 +4,7 @@
 .agents/skills/technical-learning/references/local-exercise.md
 .agents/skills/technical-research/SKILL.md
 .agents/skills/technical-research/references/local-exercise.md
+.gitattributes
 .gitignore
 AGENTS.md
 Audit-documentation/INDEX.md

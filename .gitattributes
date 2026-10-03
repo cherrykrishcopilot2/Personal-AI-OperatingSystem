@@ -1,3 +1,5 @@
 # Preserve original imported text bytes across platforms; source formatting may
 # contain intentional Markdown hard breaks and whitespace from pasted material.
-sources/*.txt -text whitespace=-blank-at-eol,-blank-at-eof
+sources/2026-10-03-v0.1-request.txt -text whitespace=-blank-at-eol,-blank-at-eof
+sources/2026-10-03-owned-intelligence-discussion.txt -text whitespace=-blank-at-eol,-blank-at-eof
+sources/2026-10-03-architecture-goal.txt -text whitespace=-blank-at-eol,-blank-at-eof
