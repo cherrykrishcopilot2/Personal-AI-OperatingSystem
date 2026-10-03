@@ -1,0 +1,7 @@
+{
+  "id":"example-configuration-preflight","type":"lessons","title":"Check required configuration before startup (fixture lesson)","status":"example","recorded_on":"2026-10-03",
+  "source":{"ref":"evals/fixtures/deployment.jsonl","date":"2026-10-03","status":"example"},
+  "last_validated":{"date":"2026-10-03","evidence":"Fixture errors at lines 3 and 4 show APP_MODE absent and abort before startup; no real service was modified."},
+  "revision":1,"claims":{"example.preflight.pattern":"required-configuration-missing"},
+  "content":"Observed in synthetic evidence: required configuration validation detects a missing APP_MODE before startup. Future action: establish an authorized configuration preflight in a real deployment workflow. Boundary: this fixture alone does not prove the actual environment, all required configuration, an implemented fix, or the value of scheduling automation."
+}

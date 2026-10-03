@@ -1,0 +1,21 @@
+{
+  "claims": {
+    "harness.conflict_detection": "exact-shared-active-claim-keys"
+  },
+  "content": "Observed in the local V0.1 harness: changed values under shared stable active claim keys are surfaced and preserved instead of silently replacing current memory. Facts in differently named keys or narrative prose still need semantic review. Future action: reuse qualified claim keys when correcting facts, inspect open conflicts before relying on them, and avoid overstating deterministic checks as complete semantic verification.",
+  "id": "exact-claim-conflict-boundary",
+  "last_validated": {
+    "date": "2026-10-03",
+    "evidence": "Behavioral tests preserve same-/cross-record changed claims, archive adopted revisions, reject stale proposals, and detect unmanaged exact-key editor conflicts."
+  },
+  "recorded_on": "2026-10-03",
+  "revision": 1,
+  "source": {
+    "date": "2026-10-03",
+    "ref": "tools/harness.py plan_memory and evals/test_harness.py conflict tests",
+    "status": "verified"
+  },
+  "status": "verified",
+  "title": "Stable claim keys make memory contradictions computable",
+  "type": "lessons"
+}

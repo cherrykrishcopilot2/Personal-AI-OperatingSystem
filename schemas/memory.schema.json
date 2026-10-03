@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personal AI OS memory record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "title", "status", "recorded_on", "source", "last_validated", "revision", "claims", "content"],
+  "properties": {
+    "id": {"type": "string", "pattern": "[a-z][a-z0-9-]{0,79}"},
+    "type": {"type": "string", "enum": ["projects", "decisions", "concepts", "incidents", "lessons"]},
+    "title": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["confirmed", "verified", "unverified", "example", "superseded"]},
+    "recorded_on": {"type": "string", "format": "date"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ref", "date", "status"],
+      "properties": {
+        "ref": {"type": "string", "minLength": 1},
+        "date": {"type": "string", "format": "date"},
+        "status": {"type": "string", "enum": ["user-confirmed", "verified", "unverified", "example"]}
+      }
+    },
+    "last_validated": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["date", "evidence"],
+      "properties": {
+        "date": {"type": "string", "format": "date"},
+        "evidence": {"type": "string", "minLength": 1}
+      }
+    },
+    "revision": {"type": "integer", "minimum": 1},
+    "claims": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+    "content": {"type": "string", "minLength": 1}
+  }
+}

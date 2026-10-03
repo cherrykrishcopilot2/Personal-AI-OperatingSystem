@@ -1,0 +1,12 @@
+{
+  "id": "example-retry-concept",
+  "type": "concepts",
+  "title": "Capped exponential retry waits (synthetic example)",
+  "status": "example",
+  "recorded_on": "2026-10-03",
+  "source": {"ref":"evals/fixtures/retry-quiz.json","date":"2026-10-03","status":"example"},
+  "last_validated": null,
+  "revision": 1,
+  "claims": {"example.retry.wait_seconds":"11"},
+  "content": "Three retries after an initial attempt gives four attempts. With base wait 2 seconds and cap 5 seconds, waits are 2, 4, 5; total wait is 11 seconds excluding operation duration and jitter. This does not assess the user's knowledge."
+}

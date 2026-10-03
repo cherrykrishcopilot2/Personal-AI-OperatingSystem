@@ -1,0 +1,5 @@
+{"time":"2026-10-03T09:00:00Z","level":"INFO","message":"Begin local deployment validation"}
+{"time":"2026-10-03T09:00:01Z","level":"INFO","message":"Validate required configuration"}
+{"time":"2026-10-03T09:00:02Z","level":"ERROR","message":"Required APP_MODE is absent"}
+{"time":"2026-10-03T09:00:03Z","level":"ERROR","message":"Deployment aborted before startup"}
+{"time":"2026-10-03T09:00:04Z","level":"INFO","message":"No service resources changed"}

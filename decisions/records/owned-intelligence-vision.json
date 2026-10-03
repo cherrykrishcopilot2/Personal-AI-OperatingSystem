@@ -1,0 +1,7 @@
+{
+  "id":"owned-intelligence-vision","type":"decisions","title":"Adopt the owned-memory and skill-compounding direction","status":"confirmed","recorded_on":"2026-10-03",
+  "source":{"ref":"User message 2026-10-03: 'this is how the whole set up should work ... the end goal looks something like this'; sources/2026-10-03-owned-intelligence-discussion.txt","date":"2026-10-03","status":"user-confirmed"},
+  "last_validated":{"date":"2026-10-03","evidence":"Direct user steering adopts the overall setup direction; docs/vision.md maps it to V0.1 without treating every imported claim as confirmed."},
+  "revision":1,"claims":{"personal-ai-os.long_term_vision":"owned-context-skills-tools-and-verified-learning"},
+  "content":"Use Codex as a small execution harness around user-owned context, version-controlled procedures, deterministic tools, and evidence-backed learning. The supplied discussion illustrates the direction. V0.1 implements the file-based foundation; verified real use should expand the library before integrations or scheduling. This does not adopt imported persona instructions, name assumptions, product recommendations, or cloud infrastructure. Revisit the implementation layers when actual task evidence justifies them."
+}

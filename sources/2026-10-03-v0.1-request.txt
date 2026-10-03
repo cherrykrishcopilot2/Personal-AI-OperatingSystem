@@ -1,0 +1,86 @@
+Build a functional V0.1 of my local-first Personal AI Operating System in this repository.
+
+The system should turn Codex from a stateless coding assistant into a persistent personal execution harness built around five core ideas:
+
+1. Goals: understand the outcome I am trying to achieve.
+2. Context and memory: preserve useful project knowledge, decisions, lessons, incidents, and durable facts in files I own.
+3. Skills: capture repeatable ways of performing work as reusable, version-controlled procedures.
+4. Tools and deterministic execution: use scripts, commands, tests, and structured data for work that should be exact rather than relying on model reasoning alone.
+5. Verification and learning: verify important results with evidence and decide after meaningful work whether anything should become memory, a reusable skill, deterministic tooling, or a future automation.
+
+Build the foundation, not a large autonomous multi-agent system.
+
+The V0.1 repository must provide:
+
+- A concise root AGENTS.md that acts as the operating constitution and map of the repository, not a giant knowledge dump.
+- A documented architecture explaining Goal -> Router -> Context -> Skill -> Codex -> Tools -> Verification -> Memory -> Learning.
+- A structured memory system for:
+  - projects
+  - decisions
+  - concepts
+  - incidents
+  - lessons
+- A structured skills system using focused SKILL.md files and supporting resources where useful.
+- At least three working starter skills:
+  1. DevOps troubleshooting
+  2. Technical learning and concept mastery
+  3. Technical research and architecture review
+- A deterministic scripts/tools area for operations that should be handled by code rather than model estimation.
+- A reflection/capture workflow that, after meaningful work, classifies reusable output into:
+  - Memory: durable fact or context
+  - Skill: reusable method or procedure
+  - Tool: deterministic operation
+  - Automation candidate: repeated task with a recurring or event-based trigger
+  - Nothing: no durable value
+- Provenance for durable memory where practical, including source, date, status, and last validation information.
+- Protection against silently overwriting contradictory knowledge. Conflicting information should be surfaced and preserved until resolved.
+- An evaluation/test area that can validate the repository structure and at least the three starter skills.
+- Clear documentation showing how I should use the harness from Codex every day.
+- Git-friendly files and directories so my memory, skills, decisions, and harness configuration remain portable and user-owned.
+
+Use this repository as the system of record.
+
+Keep AGENTS.md concise and use deeper documentation files for detailed knowledge. Prefer simple files and deterministic scripts before introducing databases, vector stores, cloud infrastructure, Kubernetes, or complex orchestration.
+
+Do not build a web UI, Azure infrastructure, vector database, RAG platform, autonomous background agent fleet, or complex multi-agent architecture in V0.1 unless something is strictly required for the core local workflow.
+
+Do not connect external accounts, modify cloud resources, deploy infrastructure, push destructive changes, or expose secrets without explicit approval.
+
+When an exact computation or validation can be performed with code, a command, schema validation, or tests, use that instead of estimating with the language model.
+
+Before implementation:
+1. Inspect the current repository.
+2. Produce a short implementation plan and proposed directory structure.
+3. Identify assumptions.
+4. Then implement the smallest coherent architecture that satisfies this goal.
+
+Between iterations:
+- inspect the current state,
+- choose the highest-value missing requirement,
+- implement it,
+- verify it,
+- continue until the acceptance criteria are met.
+
+The goal is complete only when all of the following are true:
+
+1. The repository has a coherent documented architecture.
+2. AGENTS.md correctly routes Codex to deeper sources of truth.
+3. Memory has a defined schema and usable examples.
+4. Three starter skills are complete and discoverable.
+5. The reflection/capture workflow works end to end.
+6. Memory conflicts are handled explicitly rather than silently overwritten.
+7. Validation/tests for the harness structure and starter skills pass.
+8. A new Codex session can read AGENTS.md, locate the relevant memory or skill, perform a sample task, verify its output, and identify what should be persisted afterward.
+9. README.md contains exact instructions for starting and using the harness.
+10. No secrets or machine-specific credentials are committed.
+
+Create a final acceptance report containing:
+- architecture implemented
+- repository tree
+- tests executed
+- test results
+- sample end-to-end workflow
+- known limitations
+- recommended V0.2 improvements
+
+If a requirement cannot be implemented safely or verified from this local repository, do not fake completion. Record the blocker, explain what evidence or access is missing, and continue with every independently achievable requirement.

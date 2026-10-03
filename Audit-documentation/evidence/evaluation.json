@@ -1,0 +1,101 @@
+{
+  "boundary": "Local file/tool checks; independent read-only agent results are recorded separately in fresh-agent-evaluation.md. No live cloud test.",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "tools/harness.py",
+        "validate"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"memory_records\": 7,\n  \"open_conflicts\": 0,\n  \"secret_scan\": \"heuristic; review Git diff before committing\",\n  \"skills\": 3,\n  \"status\": \"passed\",\n  \"text_files_scanned\": 70\n}\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "evals",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stderr": "test_bad_deterministic_inputs_fail (test_harness.HarnessTests.test_bad_deterministic_inputs_fail) ... ok\ntest_broken_skill_resource_link_rejected (test_harness.HarnessTests.test_broken_skill_resource_link_rejected) ... ok\ntest_capture_all_categories_end_to_end_and_duplicate_rejected (test_harness.HarnessTests.test_capture_all_categories_end_to_end_and_duplicate_rejected) ... ok\ntest_capture_conflict_is_retained_and_cli_returns_two (test_harness.HarnessTests.test_capture_conflict_is_retained_and_cli_returns_two) ... ok\ntest_changed_claim_preserves_both_versions (test_harness.HarnessTests.test_changed_claim_preserves_both_versions) ... ok\ntest_cli_works_from_unrelated_working_directory (test_harness.HarnessTests.test_cli_works_from_unrelated_working_directory) ... ok\ntest_commit_failure_rolls_back_prior_writes (test_harness.HarnessTests.test_commit_failure_rolls_back_prior_writes) ... ok\ntest_confirmation_requires_user_source_and_validation (test_harness.HarnessTests.test_confirmation_requires_user_source_and_validation) ... ok\ntest_create_and_nonconflicting_update_preserve_history (test_harness.HarnessTests.test_create_and_nonconflicting_update_preserve_history) ... ok\ntest_cross_record_conflict_supersedes_incompatible_record (test_harness.HarnessTests.test_cross_record_conflict_supersedes_incompatible_record) ... ok\ntest_devops_exercise_has_exact_evidence (test_harness.HarnessTests.test_devops_exercise_has_exact_evidence) ... ok\ntest_duplicate_id_across_types_rejected (test_harness.HarnessTests.test_duplicate_id_across_types_rejected) ... ok\ntest_duplicate_json_keys_and_nonfinite_values_rejected (test_harness.HarnessTests.test_duplicate_json_keys_and_nonfinite_values_rejected) ... ok\ntest_example_claims_are_not_user_facts (test_harness.HarnessTests.test_example_claims_are_not_user_facts) ... ok\ntest_interrupted_transaction_recovery_restores_originals (test_harness.HarnessTests.test_interrupted_transaction_recovery_restores_originals) ... ok\ntest_invalid_later_capture_entry_leaves_no_earlier_memory (test_harness.HarnessTests.test_invalid_later_capture_entry_leaves_no_earlier_memory) ... ok\ntest_learning_exercise_scores_observed_answers_only (test_harness.HarnessTests.test_learning_exercise_scores_observed_answers_only) ... ok\ntest_manual_contradictory_editor_write_is_detected (test_harness.HarnessTests.test_manual_contradictory_editor_write_is_detected) ... ok\ntest_new_revision_must_be_one (test_harness.HarnessTests.test_new_revision_must_be_one) ... ok\ntest_no_match_router_still_returns_context (test_harness.HarnessTests.test_no_match_router_still_returns_context) ... ok\ntest_preview_does_not_write (test_harness.HarnessTests.test_preview_does_not_write) ... ok\ntest_repeated_capture_claim_keys_rejected (test_harness.HarnessTests.test_repeated_capture_claim_keys_rejected) ... ok\ntest_repository_escape_is_rejected (test_harness.HarnessTests.test_repository_escape_is_rejected) ... ok\ntest_repository_is_valid (test_harness.HarnessTests.test_repository_is_valid) ... ok\ntest_required_file_missing_fails (test_harness.HarnessTests.test_required_file_missing_fails) ... ok\ntest_research_exercise_computes_weighted_ranking (test_harness.HarnessTests.test_research_exercise_computes_weighted_ranking) ... ok\ntest_resolve_current_keeps_memory (test_harness.HarnessTests.test_resolve_current_keeps_memory) ... ok\ntest_resolve_proposed_archives_current (test_harness.HarnessTests.test_resolve_proposed_archives_current) ... ok\ntest_schema_rejects_dates_paths_status_unknown_fields (test_harness.HarnessTests.test_schema_rejects_dates_paths_status_unknown_fields) ... ok\ntest_secret_guard_rejects_without_echoing_secret (test_harness.HarnessTests.test_secret_guard_rejects_without_echoing_secret) ... ok\ntest_stale_conflict_is_not_resolved (test_harness.HarnessTests.test_stale_conflict_is_not_resolved) ... ok\ntest_stale_revision_writes_nothing (test_harness.HarnessTests.test_stale_revision_writes_nothing) ... ok\ntest_storage_review_retrieves_existing_adopted_decision (test_harness.HarnessTests.test_storage_review_retrieves_existing_adopted_decision) ... ok\ntest_writer_lock_prevents_concurrent_apply (test_harness.HarnessTests.test_writer_lock_prevents_concurrent_apply) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 7.061s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "python",
+        "tools/harness.py",
+        "route",
+        "Diagnose deployment logs"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"context\": [\n    \"context/profile.md\",\n    \"context/priorities.md\",\n    \"context/preferences.md\",\n    \"projects/README.md\",\n    \"sources/README.md\"\n  ],\n  \"goal\": \"Diagnose deployment logs\",\n  \"memory\": [\n    {\n      \"last_validated\": {\n        \"date\": \"2026-10-03\",\n        \"evidence\": \"log-summary plus direct inspection: errors at lines 3 and 4; no live recovery tested.\"\n      },\n      \"path\": \"incidents/records/example-deployment-incident.json\",\n      \"source\": {\n        \"date\": \"2026-10-03\",\n        \"ref\": \"evals/fixtures/deployment.jsonl\",\n        \"status\": \"example\"\n      },\n      \"status\": \"example\"\n    },\n    {\n      \"last_validated\": {\n        \"date\": \"2026-10-03\",\n        \"evidence\": \"Fixture errors at lines 3 and 4 show APP_MODE absent and abort before startup; no real service was modified.\"\n      },\n      \"path\": \"lessons/records/example-configuration-preflight.json\",\n      \"source\": {\n        \"date\": \"2026-10-03\",\n        \"ref\": \"evals/fixtures/deployment.jsonl\",\n        \"status\": \"example\"\n      },\n      \"status\": \"example\"\n    }\n  ],\n  \"next\": \"Read relevant sources and selected SKILL.md; routing is advisory.\",\n  \"open_conflicts\": [],\n  \"skills\": [\n    {\n      \"matches\": [\n        \"deployment\",\n        \"logs\"\n      ],\n      \"score\": 2,\n      \"skill\": \".agents/skills/devops-troubleshooting/SKILL.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "command": [
+        "python",
+        "tools/harness.py",
+        "route",
+        "Review storage architecture"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"context\": [\n    \"context/profile.md\",\n    \"context/priorities.md\",\n    \"context/preferences.md\",\n    \"projects/README.md\",\n    \"sources/README.md\"\n  ],\n  \"goal\": \"Review storage architecture\",\n  \"memory\": [\n    {\n      \"last_validated\": {\n        \"date\": \"2026-10-03\",\n        \"evidence\": \"The user explicitly requested simple files/scripts before databases, vector stores, cloud, Kubernetes, or orchestration.\"\n      },\n      \"path\": \"decisions/records/local-files-v0-1.json\",\n      \"source\": {\n        \"date\": \"2026-10-03\",\n        \"ref\": \"sources/2026-10-03-v0.1-request.txt\",\n        \"status\": \"user-confirmed\"\n      },\n      \"status\": \"confirmed\"\n    },\n    {\n      \"last_validated\": {\n        \"date\": \"2026-10-03\",\n        \"evidence\": \"Behavioral tests preserve same-/cross-record changed claims, archive adopted revisions, reject stale proposals, and detect unmanaged exact-key editor conflicts.\"\n      },\n      \"path\": \"lessons/records/exact-claim-conflict-boundary.json\",\n      \"source\": {\n        \"date\": \"2026-10-03\",\n        \"ref\": \"tools/harness.py plan_memory and evals/test_harness.py conflict tests\",\n        \"status\": \"verified\"\n      },\n      \"status\": \"verified\"\n    }\n  ],\n  \"next\": \"Read relevant sources and selected SKILL.md; routing is advisory.\",\n  \"open_conflicts\": [],\n  \"skills\": [\n    {\n      \"matches\": [\n        \"architecture\",\n        \"review\"\n      ],\n      \"score\": 2,\n      \"skill\": \".agents/skills/technical-research/SKILL.md\"\n    }\n  ]\n}\n"
+    },
+    {
+      "command": [
+        "python",
+        "tools/harness.py",
+        "log-summary",
+        "evals/fixtures/deployment.jsonl"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"counts\": {\n    \"ERROR\": 2,\n    \"INFO\": 3\n  },\n  \"errors\": [\n    {\n      \"line\": 3,\n      \"message\": \"Required APP_MODE is absent\"\n    },\n    {\n      \"line\": 4,\n      \"message\": \"Deployment aborted before startup\"\n    }\n  ],\n  \"total\": 5\n}\n"
+    },
+    {
+      "command": [
+        "python",
+        "tools/harness.py",
+        "quiz-grade",
+        "evals/fixtures/retry-quiz.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"correct\": 1,\n  \"feedback\": [\n    {\n      \"correct\": false,\n      \"explanation\": \"The initial attempt plus three retries gives four attempts.\",\n      \"id\": \"attempts\"\n    },\n    {\n      \"correct\": true,\n      \"explanation\": \"The waits are 2, 4, 5 seconds; total 11 seconds, excluding operation durations and jitter.\",\n      \"id\": \"wait\"\n    }\n  ],\n  \"percent\": 50.0,\n  \"scope\": \"Exact quiz answers only; Codex reviews explanations and transfer.\",\n  \"total\": 2\n}\n"
+    },
+    {
+      "command": [
+        "python",
+        "tools/harness.py",
+        "compare",
+        "evals/fixtures/storage-matrix.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"ranking\": [\n    {\n      \"option\": \"plain-files\",\n      \"weighted_score\": 4.571428571428571\n    },\n    {\n      \"option\": \"local-database\",\n      \"weighted_score\": 2.857142857142857\n    }\n  ],\n  \"scope\": \"Ranking reflects supplied assumptions; confirm constraints separately.\"\n}\n"
+    },
+    {
+      "command": [
+        "python",
+        "tools/harness.py",
+        "capture",
+        "Audit-documentation/evidence/preview-capture.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"applied\": false,\n  \"files\": [\n    \"incidents/records/evaluation-preview-incident.json\",\n    \"reflections/records/evaluation-preview-only.json\"\n  ],\n  \"outcomes\": [\n    {\n      \"action\": \"create\",\n      \"path\": \"incidents/records/evaluation-preview-incident.json\"\n    },\n    {\n      \"action\": \"reference\",\n      \"category\": \"skill\",\n      \"path\": \".agents/skills/devops-troubleshooting/SKILL.md\"\n    },\n    {\n      \"action\": \"reference\",\n      \"category\": \"tool\",\n      \"path\": \"tools/harness.py\"\n    },\n    {\n      \"action\": \"candidate\",\n      \"scheduled\": false,\n      \"trigger\": \"Before an explicitly authorized deployment; candidate only, no schedule or account connection.\"\n    },\n    {\n      \"action\": \"nothing\"\n    }\n  ],\n  \"reflection\": \"reflections/records/evaluation-preview-only.json\"\n}\n"
+    }
+  ],
+  "date": "2026-10-03",
+  "passed": true,
+  "python_version": "3.12.14",
+  "timezone": "Asia/Calcutta (IST)"
+}

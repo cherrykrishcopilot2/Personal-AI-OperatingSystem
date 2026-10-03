@@ -1,0 +1,8 @@
+{
+  "id":"personal-ai-os","type":"projects","title":"Personal AI OS V0.1 build","status":"confirmed","recorded_on":"2026-10-03",
+  "source":{"ref":"sources/2026-10-03-v0.1-request.txt","date":"2026-10-03","status":"user-confirmed"},
+  "last_validated":{"date":"2026-10-03","evidence":"Direct user request read in this chat; build scope confirmed, completion evidence is maintained in docs/acceptance-v0.1.md."},
+  "revision":1,
+  "claims":{"personal-ai-os.scope":"local-first-v0.1","personal-ai-os.system_of_record":"this-repository"},
+  "content":"Goal: build the five-stage execution foundation with coherent routing, provenance-bearing memory, three starter skills, deterministic tools, verification, reflection, and learning. Constraints: user-owned portable files; no web UI, cloud infrastructure, external account connection, database, or autonomous fleet. Owner identity is unknown. Current build evidence and next action are maintained in Audit-documentation/INDEX.md and docs/acceptance-v0.1.md."
+}

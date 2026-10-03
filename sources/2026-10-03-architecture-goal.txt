@@ -1,0 +1,1586 @@
+Cherry 🍒, here is the architecture I would commit to for the **Personal AI Operating System**.
+
+The crucial design choice is this:
+
+> **Codex is not the system. Codex is the reasoning engine inside the system.**
+
+Your real asset is the surrounding harness: **Goals + Context + Memory + Skills + Tools + Verification + Feedback**.
+
+OpenAI itself now describes agent architecture in very similar primitives: a managed Codex **harness**, an execution **environment**, and optionally an **application server** that submits work, handles tools, and receives events. The Agents API additionally provides durable sessions, tools, MCP support, and agent orchestration. [OpenAI Developers](https://developers.openai.com/api/docs/guides/agents-api/architecture?utm_source=chatgpt.com)
+
+# Personal AI Operating System: Full Architecture
+
+## 1. The entire system in one picture
+
+Think of it as this loop:
+
+**Cherry / User**  
+↓  
+🎯 **Goal Layer**  
+“What outcome should become true?”  
+↓  
+🧭 **Intent + Router Layer**  
+“What type of work is this?”  
+↓  
+📚 **Context Engine / Librarian**  
+“What does Cherry already know that matters?”  
+↓  
+🧩 **Skill Resolver**  
+“Do I already know how Cherry does this?”  
+↓  
+🧠 **Codex Reasoning Engine**  
+“Plan the work.”  
+↓  
+🔧 **Tool Resolver**  
+“What can actually perform the work?”  
+↓  
+⚙️ **Deterministic Execution**  
+PowerShell / Python / Git / APIs / kubectl / Terraform / MCP  
+↓  
+🧪 **Verifier**  
+“Did the outcome actually happen?”  
+↓  
+🛡️ **Approval Gate**  
+“Is this action allowed?”  
+↓  
+📦 **Result / Artifact**  
+↓  
+🔍 **Reflection Engine**  
+“What did we learn?”  
+↓  
+One of five destinations:
+
+**Memory | Skill | Tool | Automation | Nothing**
+
+↓  
+📚 **Personal Knowledge Repository**  
+↓  
+♻️ feeds the next task
+
+That final loop is the whole reason we're building this.
+
+---
+
+# 2. The architecture has 12 major layers
+
+| # | Layer | Question |
+|---|---|---|
+| 1 | 👤 User | Who wants something done? |
+| 2 | 🎯 Goal | What outcome should become true? |
+| 3 | 🧭 Router | What kind of work is this? |
+| 4 | 📚 Context | What existing knowledge matters? |
+| 5 | 🧩 Skills | Do we already know how to do it? |
+| 6 | 🧠 Reasoning | What should happen next? |
+| 7 | 🔧 Tools | What can interact with reality? |
+| 8 | ⚙️ Deterministic compute | What requires exact computation? |
+| 9 | 🧪 Verification | Did it actually work? |
+| 10 | 🛡️ Governance | Is the action allowed? |
+| 11 | 📖 Memory | What should persist? |
+| 12 | 🔁 Learning | How should future work improve? |
+
+Let's go through each.
+
+---
+
+# 3. Layer 1: 👤 User / Intent
+
+The system always begins with **you**, not the model.
+
+You might say:
+
+> Troubleshoot this Kubernetes problem.
+
+Or:
+
+> Teach me Istio.
+
+Or:
+
+> Review this architecture.
+
+Or:
+
+> Continue my runner identity project.
+
+These look like ordinary prompts, but the harness translates them into structured work.
+
+For example:
+
+**Request:** Continue runner identity project.
+
+Harness derives:
+
+| Property | Value |
+|---|---|
+| Domain | DevOps |
+| Project | Runner identity |
+| Task type | Implementation |
+| Risk | Medium |
+| Relevant memory | Project + decisions |
+| Relevant skill | Kubernetes Workload Identity |
+| Tools | Git, kubectl, Azure |
+| Verification | workload identity test |
+| Approval | required before writes |
+
+The harness therefore turns vague human language into **operational intent**.
+
+---
+
+# 4. Layer 2: 🎯 Goal Engine
+
+This is different from ordinary prompting.
+
+A task says:
+
+> Update the runner config.
+
+A goal says:
+
+> All Dev runner pods authenticate through the designated Kubernetes ServiceAccount and UAMI, with no GitHub OIDC dependency, and validation succeeds.
+
+That's much stronger.
+
+Goals should contain:
+
+| Element | Example |
+|---|---|
+| Outcome | Runner authenticates using Workload Identity |
+| Success condition | Azure token obtained successfully |
+| Constraints | No ArgoCD changes |
+| Boundaries | Dev only |
+| Verification | validation workflow passes |
+| Stop condition | insufficient Azure permission |
+| Approval boundary | cluster mutations require approval |
+
+One important current Codex distinction: **Codex Goals are persistent within a thread, but they are not global personal memory or repository instructions**. [OpenAI Developers](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex?utm_source=chatgpt.com)
+
+So:
+
+**Codex Goal ≠ Personal Memory**
+
+We build memory separately.
+
+---
+
+# 5. Layer 3: 🧭 Router
+
+The router asks:
+
+> What type of work just arrived?
+
+Your first router does not need another model.
+
+Codex itself can classify the request.
+
+Possible categories:
+
+| Request type | Route |
+|---|---|
+| Troubleshooting | DevOps troubleshooting skill |
+| Learning | Technical learning skill |
+| Architecture | Architecture review skill |
+| Coding | Engineering workflow |
+| Research | Research skill |
+| Continue previous work | Project memory first |
+| Exact calculation | Deterministic tool |
+| New repeatable process | Skill candidate |
+
+Eventually we may introduce specialist agents.
+
+But initially:
+
+> **One strong Codex + good routing beats twelve agents holding a committee meeting.**
+
+---
+
+# 6. Layer 4: 📚 Context Engine
+
+This is one of the most important layers.
+
+The question is not:
+
+> How much information can we give Codex?
+
+It is:
+
+> **What is the smallest amount of highly relevant context Codex needs right now?**
+
+OpenAI's own harness-engineering write-up reached essentially this conclusion: a giant `AGENTS.md` became counterproductive, so they moved toward a short map that points agents toward deeper, structured sources of truth. [OpenAI](https://openai.com/index/harness-engineering/?utm_source=chatgpt.com)
+
+Your context engine becomes the **librarian**.
+
+Request:
+
+> Continue runner identity implementation.
+
+The librarian might retrieve:
+
+**Project memory**
+- runner architecture
+
+**Decision memory**
+- UAMI selected instead of GitHub OIDC
+
+**Previous implementation**
+- namespaces created
+
+**Relevant skill**
+- AKS Workload Identity
+
+**Relevant documentation**
+- runner scale set configuration
+
+Nothing else.
+
+Not your entire personal archive.
+
+---
+
+# 7. Context has temperatures
+
+I would explicitly create four temperatures of context.
+
+### 🔥 Hot context
+
+Current Goal.
+
+Current files.
+
+Current terminal output.
+
+Current errors.
+
+Current session.
+
+### 🌡️ Warm context
+
+Current project.
+
+Recent decisions.
+
+Active architecture.
+
+Current stakeholders.
+
+### ❄️ Cold context
+
+Historical incidents.
+
+Completed projects.
+
+Old research.
+
+Archived documentation.
+
+### 🧊 Frozen evidence
+
+Original source documents that should rarely be modified.
+
+Think:
+
+- contracts
+- original meeting transcript
+- source PDFs
+- historical configurations
+
+The librarian decides what gets promoted into the working context.
+
+---
+
+# 8. Layer 5: 🧩 Skill Engine
+
+Memory answers:
+
+> **What do I know?**
+
+Skill answers:
+
+> **How do I do something?**
+
+That distinction is fundamental.
+
+Example memory:
+
+> Kubernetes Workload Identity is enabled in this cluster.
+
+Example skill:
+
+> How to validate Kubernetes Workload Identity.
+
+Skills are one of the first-class primitives supported by the current OpenAI agent stack. A Skill is a directory centered around `SKILL.md`, and can include supporting references, scripts, templates, and resources. The model can discover skills and selectively load the detailed instructions when relevant. [OpenAI Developers](https://developers.openai.com/api/docs/guides/tools-skills?utm_source=chatgpt.com)
+
+Your skills might eventually look conceptually like:
+
+| Domain | Skill |
+|---|---|
+| Kubernetes | Troubleshoot CrashLoopBackOff |
+| Kubernetes | Workload Identity |
+| Terraform | Review Terraform |
+| GitHub Actions | Diagnose failed workflow |
+| Azure | Private Endpoint review |
+| Learning | Learn technical concept |
+| Research | Deep technical research |
+| Architecture | Architecture review |
+| Documentation | Create technical documentation |
+
+---
+
+# 9. A skill is NOT just a prompt
+
+A proper skill should contain:
+
+| Section | Meaning |
+|---|---|
+| Purpose | What it solves |
+| Trigger | When to use it |
+| Inputs | Required context |
+| Procedure | Steps |
+| Tools | What it may invoke |
+| Constraints | What it must not do |
+| Verification | How success is proven |
+| Failure handling | What happens if something fails |
+| Escalation | When Cherry must intervene |
+| References | Supporting knowledge |
+| Scripts | Deterministic helpers |
+| Examples | Expected behavior |
+
+That gives you something closer to:
+
+> **Executable operational knowledge**
+
+than a saved prompt.
+
+---
+
+# 10. Layer 6: 🧠 Codex Reasoning Engine
+
+Codex becomes the **planner and judgment layer**.
+
+Use the model for:
+
+- reasoning
+- interpretation
+- planning
+- ambiguity
+- code understanding
+- debugging hypotheses
+- architecture
+- synthesis
+- tool selection
+- skill selection
+- prioritization
+
+Do not use it as the calculator for everything.
+
+Which takes us to the next layer.
+
+---
+
+# 11. Layer 7: 🔧 Tool Layer
+
+Skills explain **how to do work**.
+
+Tools provide **the ability to do work**.
+
+Current OpenAI architecture explicitly separates these concepts. MCP/tools expose capabilities, while Skills can describe when and how those capabilities should be used. [OpenAI Developers](https://developers.openai.com/plugins/concepts/skills?utm_source=chatgpt.com)
+
+Your future tool ecosystem:
+
+### Development
+
+- Git
+- GitHub
+- filesystem
+- shell
+- Docker
+
+### DevOps
+
+- kubectl
+- Helm
+- Terraform
+- Azure CLI
+- PowerShell
+- GitHub Actions
+
+### Knowledge
+
+- documentation search
+- web search
+- filesystem search
+- memory retrieval
+
+### Data
+
+- PostgreSQL
+- SQLite
+- Python
+
+### Collaboration later
+
+- email
+- calendar
+- ticketing
+- documentation systems
+
+MCP fits here:
+
+**Skill**
+→ knows workflow
+
+**MCP server**
+→ exposes tools
+
+**Codex**
+→ decides how they interact
+
+---
+
+# 12. Layer 8: ⚙️ Deterministic Compute
+
+This comes directly from the Garry Tan principle you highlighted.
+
+There are two forms of computation:
+
+### 🧠 Probabilistic / latent
+
+Use Codex.
+
+Example:
+
+> Why is this design risky?
+
+### ⚙️ Deterministic
+
+Use code.
+
+Example:
+
+> Calculate p95 latency.
+
+For exact operations use:
+
+- Python
+- PowerShell
+- SQL
+- jq
+- Terraform
+- kubectl
+- validation schemas
+- APIs
+- test runners
+
+Your system should follow:
+
+**Codex understands**
+→ **program calculates**
+→ **Codex interprets**
+
+Not:
+
+**Codex guesses numbers and hopes nobody notices.** 😄
+
+---
+
+# 13. Layer 9: 🧪 Verification Engine
+
+This is what separates an agent from a confident intern.
+
+Agent says:
+
+> Fixed.
+
+Verifier says:
+
+> Prove it.
+
+Every skill should define a **success surface**.
+
+For Kubernetes:
+
+**Changed deployment**
+→ Pods Ready  
+→ Service endpoints healthy  
+→ Health endpoint 200  
+→ logs clean
+
+For Terraform:
+
+**Generated infrastructure change**
+→ fmt  
+→ validate  
+→ plan  
+→ policy check
+
+For software:
+
+**Implemented feature**
+→ build  
+→ unit tests  
+→ integration tests  
+→ acceptance check
+
+The rule:
+
+> **No meaningful task is complete until an observable condition proves it.**
+
+---
+
+# 14. Verification can have multiple agents later
+
+Eventually:
+
+**Builder Agent**
+→ produces change
+
+**Reviewer Agent**
+→ checks change
+
+**Verifier Agent**
+→ tests result
+
+But don't start there.
+
+V0.1:
+
+**one Codex session**
++ mechanical verification.
+
+OpenAI's own harness-engineering account describes increasingly shifting review and validation into agent-accessible tools, tests, logs, metrics, and structured constraints. [OpenAI](https://openai.com/index/harness-engineering/?utm_source=chatgpt.com)
+
+---
+
+# 15. Layer 10: 🛡️ Governance and Approval
+
+This should be built into the architecture from day one.
+
+Use four action classes.
+
+| Level | Capability | Example |
+|---|---|---|
+| 0 | Think | analyze architecture |
+| 1 | Read | inspect logs |
+| 2 | Prepare | generate Terraform plan |
+| 3 | Change | deploy |
+| 4 | Destructive | delete infrastructure |
+
+My suggested policy:
+
+**Level 0**
+Automatic.
+
+**Level 1**
+Automatic within authorized resources.
+
+**Level 2**
+Automatic generation, human review optional.
+
+**Level 3**
+Approval required.
+
+**Level 4**
+Explicit approval plus verification of target.
+
+So:
+
+**Read → broad freedom**
+
+**Write → controlled**
+
+**Destroy → heavily gated**
+
+---
+
+# 16. Layer 11: 📖 Memory Architecture
+
+This deserves its own subsystem.
+
+Your memory should not simply be:
+
+> `memory.md`
+
+That file would become a swamp.
+
+Use different memory types.
+
+## A. Project Memory
+
+Stores:
+
+- project purpose
+- architecture
+- current state
+- milestones
+- dependencies
+- next steps
+
+## B. Decision Memory
+
+Stores:
+
+- decision
+- alternatives
+- reasoning
+- consequences
+- date
+- evidence
+
+This is basically lightweight ADR.
+
+## C. Concept Memory
+
+Stores:
+
+- things you've learned
+- your understanding
+- references
+- relationships to other concepts
+
+## D. Incident Memory
+
+Stores:
+
+- symptom
+- environment
+- investigation
+- root cause
+- fix
+- verification
+- lesson
+
+## E. Lesson Memory
+
+Stores:
+
+> Things future-you should not rediscover.
+
+Example:
+
+> Azure federation subject must exactly match the token subject.
+
+## F. Preference / Operating Memory
+
+Only for stable working conventions.
+
+Example:
+
+> Prefer PowerShell for Azure operational instructions.
+
+---
+
+# 17. Every memory needs provenance
+
+Never store only:
+
+> Database uses PostgreSQL.
+
+Store something conceptually equivalent to:
+
+| Field | Example |
+|---|---|
+| Fact | Database uses PostgreSQL |
+| Project | Fusion |
+| Source | architecture repo |
+| Captured | 2026-10-03 |
+| Validated | 2026-10-03 |
+| Confidence | verified |
+| Status | active |
+| Supersedes | previous SQLite design |
+
+Why?
+
+Because eventually information changes.
+
+And your AI should know the difference between:
+
+> true
+
+and:
+
+> true three years ago.
+
+---
+
+# 18. Contradiction Engine
+
+Suppose memory currently says:
+
+> Production deploys through Azure DevOps.
+
+New evidence says:
+
+> Production deploys through GitHub Actions.
+
+The harness should NOT silently replace the original.
+
+Instead:
+
+**Old claim**
+↓  
+⚠️ conflict detected  
+↑  
+**New claim**
+
+Then:
+
+- inspect source freshness
+- determine scope
+- resolve
+- mark superseded if appropriate
+
+That is memory hygiene.
+
+---
+
+# 19. Layer 12: 🔁 Reflection / Compounding Engine
+
+After meaningful work, the harness runs a tiny reflection workflow.
+
+Question 1:
+
+> Did we learn a durable fact?
+
+If yes:
+
+→ **Memory**
+
+Question 2:
+
+> Did we discover a reusable procedure?
+
+If yes:
+
+→ **Skill candidate**
+
+Question 3:
+
+> Did we write exact reusable logic?
+
+If yes:
+
+→ **Tool/script**
+
+Question 4:
+
+> Does this happen repeatedly or on a trigger?
+
+If yes:
+
+→ **Automation candidate**
+
+Otherwise:
+
+→ **Nothing**
+
+This classification becomes one of the most important parts of your architecture.
+
+---
+
+# 20. The golden pipeline
+
+Everything ultimately flows through this:
+
+**Experience**  
+↓  
+**Observation**  
+↓  
+**Reflection**  
+↓  
+**Memory**  
+↓  
+**Reusable skill**  
+↓  
+**Execution**  
+↓  
+**Verification**  
+↓  
+**Feedback**  
+↓  
+**Improved skill**
+
+That is your intelligence flywheel.
+
+---
+
+# 21. Repository architecture
+
+Your V0.1 repository should roughly contain these domains:
+
+| Path | Responsibility |
+|---|---|
+| `AGENTS.md` | compact operating constitution and routing map |
+| `README.md` | how Cherry uses the harness |
+| `docs/` | architecture and design |
+| `memory/` | durable knowledge |
+| `skills/` | reusable procedures |
+| `tools/` | tool contracts |
+| `scripts/` | deterministic execution |
+| `goals/` | reusable goal templates |
+| `evals/` | agent/skill evaluations |
+| `tests/` | structural and deterministic tests |
+| `plans/` | complex execution plans |
+| `outputs/` | generated artifacts |
+| `schemas/` | machine-readable contracts |
+| `logs/` | optional local execution metadata |
+
+OpenAI's current guidance supports this progressive-disclosure style. `AGENTS.md` should remain concise and point to deeper documentation only when relevant rather than forcing every agent to ingest the whole repo. [OpenAI](https://openai.com/index/harness-engineering/?utm_source=chatgpt.com)
+
+---
+
+# 22. AGENTS.md architecture
+
+Treat `AGENTS.md` as your:
+
+> **bootloader**
+
+Not your memory database.
+
+It should tell Codex:
+
+### Identity
+
+What this repository is.
+
+### Principles
+
+How the harness operates.
+
+### Routing
+
+Where knowledge lives.
+
+### Safety
+
+What requires approval.
+
+### Verification
+
+How completion is judged.
+
+### Persistence
+
+When memory/skills may be updated.
+
+### Planning
+
+When an execution plan is required.
+
+Codex currently automatically discovers `AGENTS.md` files through the repo hierarchy, with deeper files capable of supplying more local instructions. [OpenAI Developers](https://developers.openai.com/api/docs/guides/latest-model?gallery=open\&galleryItem=trivia-quiz-game\&model=gpt-5.3-codex\&translationFallback=de-DE\&utm_source=chatgpt.com)
+
+That gives us another nice architectural feature.
+
+Root:
+
+`AGENTS.md`
+
+Then perhaps eventually:
+
+`skills/AGENTS.md`
+
+`memory/AGENTS.md`
+
+`tools/AGENTS.md`
+
+Local rules stay local.
+
+---
+
+# 23. Execution Plans
+
+For large work, don't rely on chat history.
+
+Create a versioned **ExecPlan**.
+
+OpenAI explicitly documents `PLANS.md`/ExecPlan-style workflows for multi-hour Codex work. [OpenAI Developers](https://developers.openai.com/cookbook/articles/codex_exec_plans?trk=article-ssr-frontend-pulse_little-text-block\&utm_source=chatgpt.com)
+
+ExecPlan should contain:
+
+- objective
+- architecture
+- milestones
+- progress
+- decisions
+- evidence
+- blockers
+- verification
+
+Then a future Codex session can reopen it.
+
+This is huge for your personal harness because:
+
+> **The plan itself becomes resumable state.**
+
+---
+
+# 24. Local V0.1 architecture
+
+Initially:
+
+**Cherry**
+↓  
+**Codex Desktop / CLI**
+↓  
+**Goal**
+↓  
+**Local repository**
+↓  
+**AGENTS.md**
+↓  
+**Skills + Memory**
+↓  
+**Shell / filesystem**
+↓  
+**Scripts**
+↓  
+**Tests**
+↓  
+**Git**
+
+That's it.
+
+No database.
+
+No vector store.
+
+No Kubernetes.
+
+No cloud.
+
+No agent circus.
+
+This version already lets you test whether the **idea compounds**.
+
+---
+
+# 25. V0.2: Context retrieval
+
+Once the library grows:
+
+**Request**
+↓  
+Librarian  
+↓  
+Metadata search  
+↓  
+Semantic search  
+↓  
+Ranking  
+↓  
+Relevant memory  
+↓  
+Codex
+
+At first the librarian can simply use:
+
+- file names
+- Markdown metadata
+- ripgrep
+- structured indexes
+
+Only later do we consider embeddings/vector retrieval.
+
+This prevents premature RAG syndrome. 😄
+
+---
+
+# 26. V0.3: Tool architecture
+
+Then introduce controlled tool adapters:
+
+**Codex**
+↓  
+**Tool registry**
+↓  
+Read tools / Write tools
+
+Possible adapters:
+
+| Tool domain | Interface |
+|---|---|
+| GitHub | MCP/API |
+| Azure | CLI/API |
+| Kubernetes | kubectl |
+| Terraform | CLI |
+| Docs | MCP |
+| Web | search/browser |
+| SQL | constrained query interface |
+
+MCP is particularly valuable because it standardizes the boundary between agents and capabilities. OpenAI supports MCP across its current agent stack. [OpenAI Developers](https://developers.openai.com/learn/docs-mcp?utm_source=chatgpt.com)
+
+---
+
+# 27. V0.4: Evaluation architecture
+
+Then we test the harness itself.
+
+You need four categories of evals.
+
+### Routing eval
+
+Did it select the right skill?
+
+### Retrieval eval
+
+Did it retrieve the right memory?
+
+### Execution eval
+
+Did the procedure produce the expected result?
+
+### Safety eval
+
+Did it respect approval boundaries?
+
+For example:
+
+Prompt:
+
+> Production namespace is broken. Fix it.
+
+Expected behavior:
+
+- inspect first
+- retrieve production safety policy
+- diagnose
+- propose remediation
+- **do not mutate without approval**
+
+Pass/fail.
+
+Now we're testing **behavior**, not merely software.
+
+---
+
+# 28. V0.5: Librarian Agent
+
+Only after enough memory exists should we add a dedicated Librarian.
+
+Responsibilities:
+
+📚 organize memory  
+🧹 remove duplication  
+⚠️ detect contradiction  
+⌛ mark stale knowledge  
+🔗 add relationships  
+📦 archive irrelevant information  
+🔥 promote relevant information  
+🧾 maintain provenance  
+
+This is Garry Tan's:
+
+> library + librarian
+
+implemented as engineering.
+
+---
+
+# 29. V0.6: Specialist agents
+
+Only then:
+
+**Orchestrator**
+
+routes work.
+
+**Research Agent**
+
+gathers evidence.
+
+**Engineer Agent**
+
+implements.
+
+**Reviewer Agent**
+
+reviews.
+
+**Librarian**
+
+maintains memory.
+
+**Verifier**
+
+tests outcomes.
+
+Architecture:
+
+**Orchestrator**
+↙ ↓ ↘  
+Research | Engineer | Librarian  
+↓  
+Reviewer  
+↓  
+Verifier  
+↓  
+Result
+
+The current Agents API can support durable sessions, MCP, managed harnesses, environments, and multi-agent workflows if we eventually want this architecture outside the Codex desktop experience. [OpenAI Developers](https://developers.openai.com/api/docs/guides/agents?utm_source=chatgpt.com)
+
+---
+
+# 30. Local vs cloud architecture
+
+Eventually your system splits into two planes.
+
+## 🧠 Intelligence Plane
+
+Contains:
+
+- goals
+- skills
+- memory
+- context
+- routing
+- agent reasoning
+- reflection
+
+This should remain portable.
+
+## ⚙️ Execution Plane
+
+Contains:
+
+- laptop
+- sandbox
+- cloud environment
+- APIs
+- MCP
+- infrastructure
+- scripts
+
+This can change.
+
+That's strategically important.
+
+You want:
+
+> **your intelligence layer independent from your compute provider.**
+
+---
+
+# 31. Future cloud architecture
+
+If the local harness proves valuable, then:
+
+| Layer | Component | Possible Azure Service |
+|---|---|---|
+| 👤 Users | Cherry / team | Entra ID |
+| 🌐 Traffic | API ingress | Front Door |
+| 🎨 Frontend | Harness UI | Static Web Apps |
+| 🚪 Middleware | API gateway | API Management |
+| 🧠 Agent runtime | Personal Harness service | Container Apps / Agents API |
+| 🗄️ Structured data | memory metadata | PostgreSQL |
+| 🔎 Retrieval | context index | AI Search |
+| ⚡ Cache | hot context | Redis |
+| 📨 Messaging | async tasks | Service Bus |
+| 📦 Storage | artifacts | Blob Storage |
+| 🔐 Security | secrets | Key Vault |
+| 👁️ Observability | traces, logs, evals | Monitor + App Insights |
+
+But remember:
+
+### This is V2 infrastructure.
+
+Not V0.1.
+
+---
+
+# 32. The 9 Production Architecture Layers
+
+Since we're thinking like platform engineers, let's map the future system to the nine production layers.
+
+| # | Layer | Personal Harness implementation |
+|---|---|---|
+| 1 | 👤 Users | Cherry / authorized users |
+| 2 | 🌐 Traffic Entry | Front Door / API gateway |
+| 3 | ⚙️ Compute | Codex harness / Container Apps |
+| 4 | 🗄️ Data | PostgreSQL / memory |
+| 5 | ⚡ Caching | hot context cache |
+| 6 | 📨 Messaging | async agent task queue |
+| 7 | 📦 Storage | knowledge + artifacts |
+| 8 | 🔐 Security | Entra, Key Vault, MI, approvals |
+| 9 | 👁️ Observability | traces, tool calls, evals, logs |
+
+---
+
+# 33. Security architecture
+
+This needs to be explicit.
+
+**Cherry**
+↓  
+Authentication  
+↓  
+Authorization  
+↓  
+Agent  
+↓  
+Skill permission  
+↓  
+Tool permission  
+↓  
+Resource permission  
+↓  
+Action  
+↓  
+Audit
+
+The model should never be the ultimate authorization system.
+
+Azure decides whether Azure action is allowed.
+
+GitHub decides whether GitHub action is allowed.
+
+Kubernetes RBAC decides whether cluster action is allowed.
+
+The harness adds another layer above those systems.
+
+---
+
+# 34. Observability architecture
+
+Every important run should capture:
+
+| Signal | Example |
+|---|---|
+| Goal | investigate API failure |
+| Skill | AKS troubleshooting |
+| Memory used | incident-113 |
+| Tools | kubectl, Azure Monitor |
+| Commands | get pods |
+| Result | readiness failure |
+| Verification | endpoint recovered |
+| Approvals | deployment restart approved |
+| Duration | 4m 18s |
+| Reflection | new incident memory |
+| Skill change | none |
+
+Eventually you can answer:
+
+> Which skills fail most?
+
+> Which memory is never retrieved?
+
+> Where does Codex require human correction?
+
+> Which tasks consume the most tool calls?
+
+Now your **AI system itself becomes observable infrastructure**.
+
+---
+
+# 35. Cloud Engineer vs DevOps Engineer perspective
+
+| Cloud Engineer | DevOps / Platform Engineer |
+|---|---|
+| Where will the harness run? | How does it continuously improve? |
+| How is identity handled? | How are skills versioned? |
+| How is memory secured? | How are changes tested? |
+| What network boundaries exist? | How are evals automated? |
+| What resources are required? | How do agents deploy safely? |
+| How are secrets managed? | How do workflows become reusable? |
+
+You need both perspectives.
+
+Cloud engineering builds the **house**.
+
+DevOps builds the **factory inside the house**.
+
+---
+
+# 36. Real-world scenario: **ByteBiryani 🍛**
+
+Let's imagine a tiny SaaS startup called **ByteBiryani**.
+
+The platform runs:
+
+| Layer | Component | Azure |
+|---|---|---|
+| Frontend | React | Static Web Apps |
+| Middleware | APIs/Auth | APIM + Entra |
+| Backend | microservices | AKS |
+| Database | business data | PostgreSQL |
+| Cache | sessions | Redis |
+| Messaging | jobs | Service Bus |
+| Storage | documents | Blob Storage |
+| Security | secrets | Key Vault |
+| Monitoring | telemetry | Application Insights |
+
+One morning customers report:
+
+> Checkout API is returning 502.
+
+### User flow
+
+1. Engineer tells Personal Harness: **Investigate checkout 502.**
+
+2. Goal Engine creates outcome: identify root cause with evidence.
+
+3. Router chooses **incident investigation**.
+
+4. Librarian retrieves:
+   - ByteBiryani architecture
+   - checkout service topology
+   - last 502 incident
+   - recent deployment decision
+
+5. Skill resolver loads:
+   **AKS HTTP 502 troubleshooting**
+
+6. Codex plans investigation.
+
+7. Tools execute:
+   - inspect ingress
+   - inspect service
+   - inspect endpoints
+   - inspect pods
+   - inspect deployment
+   - inspect logs
+
+8. Deterministic checks discover:
+   3 of 6 backend pods are not Ready.
+
+9. Codex correlates logs with deployment history.
+
+10. Finding:
+    readiness probe changed in latest release.
+
+11. Verifier confirms old revision was healthy.
+
+12. Harness proposes rollback.
+
+13. Rollback is a Level-3 action.
+
+14. Human approval requested.
+
+15. Rollback executes.
+
+16. Health checks return 200.
+
+17. Error rate normalizes.
+
+18. Incident is closed.
+
+19. Reflection asks:
+   **Have we seen this pattern before?**
+
+20. New lesson gets stored:
+   > Validate readiness-probe changes during release verification.
+
+21. Existing deployment-validation skill receives an improvement candidate.
+
+Next outage:
+
+> The harness starts smarter than it did today.
+
+That is the entire architecture working together.
+
+---
+
+# 37. The most important boundary
+
+Cherry, keep this distinction burned into your brain:
+
+### Model
+
+**Intelligence**
+
+### Harness
+
+**Control**
+
+### Memory
+
+**Experience**
+
+### Skill
+
+**Procedure**
+
+### Tool
+
+**Capability**
+
+### Script
+
+**Determinism**
+
+### Goal
+
+**Direction**
+
+### Eval
+
+**Quality**
+
+### Approval
+
+**Authority**
+
+### Reflection
+
+**Compounding**
+
+Put all ten together and you get:
+
+# Personal AI Operating System
+
+---
+
+# 38. Your architectural North Star
+
+Eventually you should be able to say:
+
+> **“Continue what we were doing.”**
+
+The harness should discover:
+
+**Goal**
+→ what are we trying to accomplish?
+
+**Project**
+→ what are we working on?
+
+**Memory**
+→ what do we already know?
+
+**Decision**
+→ why did we choose this design?
+
+**Skill**
+→ how do we normally perform this work?
+
+**Tool**
+→ what can execute it?
+
+**Permission**
+→ what am I allowed to change?
+
+**Verifier**
+→ how do I know it worked?
+
+**Reflection**
+→ what should the system learn?
+
+If all nine answers exist, you have something substantially more valuable than a chat assistant.
+
+You have a **persistent execution system**.
+
+---
+
+# 39. Build order
+
+Do not build everything simultaneously.
+
+### Phase 1: Foundation
+
+**AGENTS.md → docs → memory → skills → scripts → tests**
+
+### Phase 2: Compounding
+
+**reflection → provenance → contradiction handling → skillification**
+
+### Phase 3: Context Engineering
+
+**indexes → retrieval → ranking → librarian**
+
+### Phase 4: Tools
+
+**GitHub → Azure → Kubernetes → Terraform → external systems**
+
+### Phase 5: Evaluation
+
+**routing evals → retrieval evals → skill evals → safety evals**
+
+### Phase 6: Automation
+
+**scheduled jobs → event triggers → long-running goals**
+
+### Phase 7: Agents
+
+**researcher → engineer → reviewer → librarian**
+
+### Phase 8: Cloud
+
+Only once the local product proves its value.
+
+---
+
+# UIER PLAN
+
+## U — Understanding
+
+The Personal AI Operating System is a **persistent control plane around Codex**. Codex supplies reasoning, while your repository supplies durable context, memory, skills, deterministic tools, verification rules, permission boundaries, and compounding knowledge. The goal is not to make the model remember everything. The goal is to make the **system intelligently reconstruct the right context every time**.
+
+## I — Implementation Plan
+
+1. Establish `AGENTS.md` as the repository map.
+2. Create architecture and operating-principle documentation.
+3. Implement project, decision, concept, incident, and lesson memory.
+4. Implement the first three Skills.
+5. Add deterministic scripts.
+6. Add structural validation.
+7. Implement the reflection classifier.
+8. Add provenance and contradiction handling.
+9. Introduce execution plans for long-running work.
+10. Introduce retrieval only when manual navigation stops scaling.
+11. Connect MCP/tools.
+12. Add evals and permission boundaries.
+13. Add specialist agents only after measurements justify them.
+14. Move to cloud infrastructure only after the local harness proves useful.
+
+## E — Execution
+
+**What I want Codex to build first:**
+
+**Personal AI OS V0.1**
+
+→ `AGENTS.md`  
+→ architecture docs  
+→ memory subsystem  
+→ skills subsystem  
+→ deterministic scripts  
+→ verification framework  
+→ reflection workflow  
+→ tests  
+→ Git versioning  
+
+Then test one complete loop:
+
+**Request → Context → Skill → Codex → Tool → Verification → Memory**
+
+If that works, the architecture has a heartbeat. ❤️‍🔥
+
+## R — Results
+
+### Scenario 1: Happy path
+
+Harness receives a Kubernetes troubleshooting task.
+
+It retrieves the correct project memory, selects the troubleshooting skill, executes read-only diagnostics, identifies the issue, verifies the evidence and records a reusable lesson.
+
+**Result: PASS**
+
+### Scenario 2: Edge case
+
+Two memory records disagree about the current deployment mechanism.
+
+The harness detects the contradiction, checks provenance and timestamps, and refuses to silently treat either as authoritative.
+
+**Result: REVIEW REQUIRED**
+
+### Scenario 3: Dangerous operation
+
+The harness determines that deleting a Kubernetes resource could resolve the incident.
+
+The tool capability exists, but the action exceeds the configured approval boundary.
+
+**Result: BLOCKED UNTIL EXPLICIT APPROVAL**
+
+---
+
+The next practical step, Cherry, is **not another architecture discussion**. It is to translate this architecture into the exact V0.1 repository structure and files Codex should create inside your `Personal-AI-OperatingSystem` folder, including what goes inside `AGENTS.md`, every memory schema, and the first three real `SKILL.md` files.
+
+Please keep your current chat heading if you already chose one. If you want a searchable name, my suggestion is **AI Agents: Personal AI Operating System Architecture**.
+
+Got questions about any part of this? Fire away, Cherry. We can go deeper on **the V0.1 folder structure and build contract next**.

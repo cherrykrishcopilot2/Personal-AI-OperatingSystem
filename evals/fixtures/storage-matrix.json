@@ -1,0 +1,7 @@
+{
+  "weights": {"portability":3,"simplicity":3,"query_power":1},
+  "options": {
+    "plain-files":{"portability":5,"simplicity":5,"query_power":2},
+    "local-database":{"portability":3,"simplicity":2,"query_power":5}
+  }
+}

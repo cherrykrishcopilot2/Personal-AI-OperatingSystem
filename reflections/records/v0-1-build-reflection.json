@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-03",
+  "entries": [
+    {
+      "category": "memory",
+      "rationale": "Preserve the observed boundary of deterministic contradiction checks for future memory capture.",
+      "record": {
+        "claims": {
+          "harness.conflict_detection": "exact-shared-active-claim-keys"
+        },
+        "content": "Observed in the local V0.1 harness: changed values under shared stable active claim keys are surfaced and preserved instead of silently replacing current memory. Facts in differently named keys or narrative prose still need semantic review. Future action: reuse qualified claim keys when correcting facts, inspect open conflicts before relying on them, and avoid overstating deterministic checks as complete semantic verification.",
+        "id": "exact-claim-conflict-boundary",
+        "last_validated": {
+          "date": "2026-10-03",
+          "evidence": "Behavioral tests preserve same-/cross-record changed claims, archive adopted revisions, reject stale proposals, and detect unmanaged exact-key editor conflicts."
+        },
+        "recorded_on": "2026-10-03",
+        "revision": 1,
+        "source": {
+          "date": "2026-10-03",
+          "ref": "tools/harness.py plan_memory and evals/test_harness.py conflict tests",
+          "status": "verified"
+        },
+        "status": "verified",
+        "title": "Stable claim keys make memory contradictions computable",
+        "type": "lessons"
+      }
+    },
+    {
+      "artifact": ".agents/skills/devops-troubleshooting/SKILL.md",
+      "category": "skill",
+      "rationale": "The three starter procedures and their exercise resources are reusable; no additional global skill is required."
+    },
+    {
+      "artifact": ".agents/skills/technical-learning/SKILL.md",
+      "category": "skill",
+      "rationale": "Exact assessment is combined with reasoning and transfer evidence boundaries."
+    },
+    {
+      "artifact": ".agents/skills/technical-research/SKILL.md",
+      "category": "skill",
+      "rationale": "Constraint-based review and explicit scoring assumptions are reusable."
+    },
+    {
+      "artifact": "tools/harness.py",
+      "category": "tool",
+      "rationale": "Local record guards, retrieval, and exact helper operations are tested and reusable."
+    },
+    {
+      "artifact": "tools/evaluate.py",
+      "category": "tool",
+      "rationale": "Repeatable subprocess checks save exact evidence and repository inventory."
+    },
+    {
+      "category": "automation_candidate",
+      "rationale": "Re-run acceptance checks when harness behavior or starter skills change after a manually verified workflow is established.",
+      "trigger": "On a reviewed harness or skill change; candidate only, no hook, scheduler, or background agent installed."
+    },
+    {
+      "category": "nothing",
+      "rationale": "Transient tool retries and conversational phrasing need no separate durable artifact beyond their task audit."
+    }
+  ],
+  "goal": "Build and verify the user-owned local Personal AI OS V0.1, with linked audit tasks and maintained Mermaid architecture.",
+  "id": "v0-1-build-reflection",
+  "outcomes": [
+    {
+      "action": "create",
+      "path": "lessons/records/exact-claim-conflict-boundary.json"
+    },
+    {
+      "action": "reference",
+      "category": "skill",
+      "path": ".agents/skills/devops-troubleshooting/SKILL.md"
+    },
+    {
+      "action": "reference",
+      "category": "skill",
+      "path": ".agents/skills/technical-learning/SKILL.md"
+    },
+    {
+      "action": "reference",
+      "category": "skill",
+      "path": ".agents/skills/technical-research/SKILL.md"
+    },
+    {
+      "action": "reference",
+      "category": "tool",
+      "path": "tools/harness.py"
+    },
+    {
+      "action": "reference",
+      "category": "tool",
+      "path": "tools/evaluate.py"
+    },
+    {
+      "action": "candidate",
+      "scheduled": false,
+      "trigger": "On a reviewed harness or skill change; candidate only, no hook, scheduler, or background agent installed."
+    },
+    {
+      "action": "nothing"
+    }
+  ],
+  "result": "Implemented local routing, provenance-bearing typed memory, conflict/history guards, three skills, deterministic tools, reflection, evaluations, documentation, and the supplied three-pillar vision. Independent read-only evaluation reproduced the helpers and identified a storage retrieval gap; structured claims are now searchable. Live integrations, production recovery, and actual user mastery remain outside demonstrated scope.",
+  "verification": [
+    "Audit-documentation/evidence/evaluation.json records exact subprocess commands and results; final run verifies the storage-route regression.",
+    "Audit-documentation/evidence/skill-walkthrough.md distinguishes current-session evidence and limitations.",
+    "Audit-documentation/task6.md records the independent read-only agent result and final Git delivery checks."
+  ]
+}

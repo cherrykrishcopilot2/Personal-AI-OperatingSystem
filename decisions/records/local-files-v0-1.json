@@ -1,0 +1,8 @@
+{
+  "id":"local-files-v0-1","type":"decisions","title":"Use local files and deterministic scripts for V0.1","status":"confirmed","recorded_on":"2026-10-03",
+  "source":{"ref":"sources/2026-10-03-v0.1-request.txt","date":"2026-10-03","status":"user-confirmed"},
+  "last_validated":{"date":"2026-10-03","evidence":"The user explicitly requested simple files/scripts before databases, vector stores, cloud, Kubernetes, or orchestration."},
+  "revision":1,
+  "claims":{"personal-ai-os.storage":"plain-files","personal-ai-os.automation":"candidate-records-only"},
+  "content":"Decision: use Markdown for instructions/narrative and JSON plus Python standard-library tooling for validated state. Rationale: portability, user ownership, easy diffs, and a small local workflow. Alternatives considered: a local database for querying/concurrency and vector retrieval for semantic search; neither is required by the current task. Revisit if real retrieval volume, multi-writer synchronization, or relational queries justify their operational cost. No candidate schedules a task."
+}

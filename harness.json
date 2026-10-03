@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "context": ["context/profile.md", "context/priorities.md", "context/preferences.md", "projects/README.md", "sources/README.md"],
+  "required_files": ["AGENTS.md", "README.md", "docs/architecture.md", "docs/architecture-target.md", "docs/vision.md", "docs/daily-use.md", "docs/memory.md", "docs/reflection.md", "docs/acceptance-v0.1.md", "goals/task-template.md", "plans/v0.1.md", "schemas/memory.schema.json", "schemas/capture.schema.json", "tools/harness.py", "tools/evaluate.py", "evals/test_harness.py", "evals/README.md", "projects/README.md", "decisions/README.md", "concepts/README.md", "incidents/README.md", "lessons/README.md", "memory/README.md", "templates/memory.json", "templates/capture.json", "projects/records/personal-ai-os.json", "decisions/records/local-files-v0-1.json", "concepts/records/example-retry-concept.json", "incidents/records/example-deployment-incident.json", "lessons/records/example-configuration-preflight.json", "Audit-documentation/INDEX.md"],
+  "routes": [
+    {"skill": ".agents/skills/devops-troubleshooting/SKILL.md", "terms": ["devops", "incident", "outage", "logs", "log", "troubleshoot", "failure", "deployment", "ci"]},
+    {"skill": ".agents/skills/technical-learning/SKILL.md", "terms": ["learn", "learning", "mastery", "concept", "quiz", "explain", "retry"]},
+    {"skill": ".agents/skills/technical-research/SKILL.md", "terms": ["research", "architecture", "review", "compare", "tradeoff", "design", "decision"]}
+  ]
+}

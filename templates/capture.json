@@ -1,0 +1,24 @@
+{
+  "id":"example-deployment-capture-input",
+  "date":"2026-10-03",
+  "goal":"Diagnose the supplied synthetic deployment failure using the DevOps skill.",
+  "result":"The fixture reports missing APP_MODE and abort before startup. The proposed next step is to supply an approved mode and rerun validation; live recovery is unverified.",
+  "verification":["python tools/harness.py log-summary evals/fixtures/deployment.jsonl: 5 total events, 2 errors at lines 3 and 4; inspect those lines."],
+  "entries":[
+    {
+      "category":"memory",
+      "rationale":"Preserve a worked fixture diagnosis without asserting a real incident.",
+      "record":{
+        "id":"example-deployment-capture-incident","type":"incidents","title":"Missing deployment configuration (synthetic example)","status":"example","recorded_on":"2026-10-03",
+        "source":{"ref":"evals/fixtures/deployment.jsonl","date":"2026-10-03","status":"example"},
+        "last_validated":{"date":"2026-10-03","evidence":"log-summary plus direct inspection: errors at lines 3 and 4; no live recovery tested."},
+        "revision":1,"claims":{"example.deployment.observed_failure":"APP_MODE absent"},
+        "content":"At 09:00:02Z the synthetic validation reports APP_MODE absent; at 09:00:03Z deployment aborts before startup. Supplying an approved mode is a proposed fix. No running service is included; recovery remains unverified."
+      }
+    },
+    {"category":"skill","rationale":"The existing procedure applies; no new skill is warranted.","artifact":".agents/skills/devops-troubleshooting/SKILL.md"},
+    {"category":"tool","rationale":"Exact log counting is reusable and verified on the fixture.","artifact":"tools/harness.py"},
+    {"category":"automation_candidate","rationale":"Configuration preflight could be repeated after a real deployment workflow is established.","trigger":"Before an explicitly authorized deployment; candidate only, no schedule or account connection."},
+    {"category":"nothing","rationale":"Transient conversational phrasing has no durable value."}
+  ]
+}

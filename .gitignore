@@ -9,3 +9,18 @@
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Python and local transaction runtime state
+__pycache__/
+*.py[cod]
+.venv/
+.harness.lock
+.harness-transaction.json
+.write-*
+.pytest_cache/
+
+# Local credential stores
+.aws/
+credentials.json
+*.pfx
+*.p12

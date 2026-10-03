@@ -1,0 +1,21 @@
+{
+  "claims": {
+    "example.deployment.observed_failure": "APP_MODE absent"
+  },
+  "content": "At 09:00:02Z the synthetic validation reports APP_MODE absent; at 09:00:03Z deployment aborts before startup. Supplying an approved mode is a proposed fix. No running service is included; recovery remains unverified.",
+  "id": "example-deployment-incident",
+  "last_validated": {
+    "date": "2026-10-03",
+    "evidence": "log-summary plus direct inspection: errors at lines 3 and 4; no live recovery tested."
+  },
+  "recorded_on": "2026-10-03",
+  "revision": 1,
+  "source": {
+    "date": "2026-10-03",
+    "ref": "evals/fixtures/deployment.jsonl",
+    "status": "example"
+  },
+  "status": "example",
+  "title": "Missing deployment configuration (synthetic example)",
+  "type": "incidents"
+}
