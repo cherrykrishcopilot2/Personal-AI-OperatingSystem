@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-03",
+  "timezone": "Asia/Calcutta (IST)",
+  "authorization": "push it once done",
+  "scope": "Completed preview/audit/helpers/journal only; canonical ingestion remains unapplied",
+  "preview_commit": "705c0c676afaf378a2f033ae6870e6aa0f3ffc96",
+  "first_push": "rejected: fetch first",
+  "remote_work_preserved": "2ccc61f: one new imported workflow-learning chat in inbox",
+  "integration_commit": "dedcc3722039fa1fef2bf3c6531092a24d77e857",
+  "ordinary_push": "succeeded",
+  "remote_main_verified": "dedcc3722039fa1fef2bf3c6531092a24d77e857",
+  "verification": "git ls-remote origin refs/heads/main equals local HEAD",
+  "canonical_baseline_still_matched": true,
+  "ingestion_applied": false,
+  "closure": "This audit evidence is committed and pushed separately; its final SHA is reported in chat"
+}

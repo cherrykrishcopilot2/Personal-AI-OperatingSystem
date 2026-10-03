@@ -102,3 +102,5 @@ Discovery and reviewed preview exited 0 with `applied: false`. Exact hash/excerp
 All 56 checked canonical files and four external originals remained byte-identical, as did the isolated preview repository. Existing repository validation passed with 14 memory records, 3 skills and 0 open conflicts. Candidate planning does not demonstrate deployment/recovery.
 
 **Stop here for human inspection.** Later apply needs explicit authorization and a fresh preview against current sources/state. The authorized Git commit/push saves this review and audit, not canonical ingestion. Publication verification is recorded in task19 and the final response; verification.json describes the earlier preview execution before publication.
+
+Publication update: the preview commit `705c0c6` was merged with remote `2ccc61f` (a separate imported workflow-learning chat), pushed and verified at `dedcc3722039fa1fef2bf3c6531092a24d77e857`. That chat remains outside this review; canonical files still matched the original baseline. See [publication evidence](publication.json). The closing audit update is published separately, with its final commit verified in the response.

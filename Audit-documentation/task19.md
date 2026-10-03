@@ -1,7 +1,7 @@
 # Task19 — First real Elastic Runners ingestion preview
 
 Date: 2026-10-03, Asia/Calcutta (IST, UTC+05:30)
-Status: Preview completed; ingestion not applied
+Status: Preview completed and published; ingestion not applied
 Predecessor: [task18](task18.md)
 
 ## Understanding
@@ -30,13 +30,19 @@ Reproduction helpers: [prepare batch](../tools/prepare_real_elastic_preview.py) 
 - Saved [human preview](evidence/real-elastic-preview/PREVIEW.md), updated the linked index/predecessor and captured the incoming request/continuation in the journal. A combined documentation patch initially failed because a journal-heading anchor differed; checked that no partial edits existed and reapplied with the actual heading.
 - Final repository validation passed after documentation edits: 153 text files scanned; the original canonical baseline still matched. `git diff --check` passed (line-ending notices only). Commit scope: audit/index/predecessor, evidence/review, two preview helper scripts and journal only. Original files, ignored intake/media, canonical source/manifest/records/views and runtime state are excluded. Git metadata/network operations use the environment's approved escalation path.
 - The user then requested “push it once done”. Recorded this separate publication authorization in the journal. Plan: commit the reviewed preview artifacts, ordinary push to configured origin/main, verify the remote SHA and record the outcome. No ingestion apply is authorized.
+- Committed the 14 task-scoped files as `705c0c676afaf378a2f033ae6870e6aa0f3ffc96`. Installed Git read checks inside the sandbox reported an unsafe-repository/no-index error despite the scoped argument; repeated commit inspection and whitespace/scope checks using the bundled Git reader successfully. No global safe-directory setting was changed.
+- First `git push origin main` was rejected (fetch first). Ran `git fetch origin main`, inspected remote commit `2ccc61f` and its complete diff: one new 312-line imported workflow-learning chat under `inbox/elastic-runners/chats/`. It was not added to this four-document review or canonical memory.
+- Preserved that remote work via `git merge --no-edit origin/main`, creating `dedcc3722039fa1fef2bf3c6531092a24d77e857`, without conflicts or history rewriting. Checked the fetched chat for secret patterns, reran repository validation and matched all 56 canonical baseline hashes successfully.
+- Retried ordinary `git push origin main`: succeeded, advancing remote `2ccc61f` to `dedcc37`. Direct `git ls-remote origin refs/heads/main` returned `dedcc3722039fa1fef2bf3c6531092a24d77e857`, exactly matching local HEAD. Publication evidence: [publication.json](evidence/real-elastic-preview/publication.json). This closing audit update is committed/pushed separately; its final SHA and verification are reported in chat.
 
 ## Result
 
 Completed the authorized preview: 4 originals plus 1 derivative; 4 safe text inputs, 1 blocked DOCX, 0 separate unsupported objects and 0 hash duplicates. Plans 4 project-state, 2 concept and 1 lesson records, all unverified; 0 adopted decisions and 0 actual incidents. Plans 19 writes but applies none. Zero exact-key conflicts; four semantic discrepancies remain explicit questions. Original/canonical files remained byte-identical.
 
+Published the preview/audit to GitHub main after preserving the newer remote chat. Direct remote SHA verification passed at `dedcc37`; canonical ingestion remains unapplied. The original four-document preview remains scoped to that batch, and future intake must re-discover current inbox contents.
+
 Reflection: summaries are review proposals only. Preserve uncertainty and obtain approved/current evidence before promotion. Existing procedures suffice; no new skill, automation or canonical capture was applied. Office binary preservation, complete rendered layout, speaker attribution, approved BRD baseline and live implementation remain unavailable/unverified. The design image was viewed separately and is not represented by the planned text source.
 
 ## Next task
 
-Human inspection of [the preview](evidence/real-elastic-preview/PREVIEW.md). Applying ingestion requires later explicit authorization and re-preview against current state. No apply or cloud operation is scheduled. Publish only the completed preview/audit as explicitly requested; commit/push outcome is reported after final checks.
+Human inspection of [the preview](evidence/real-elastic-preview/PREVIEW.md). Applying ingestion requires later explicit authorization and re-preview against current state, including the separately fetched inbox chat if selected. No apply or cloud operation is scheduled. Publication was verified; the final closing audit commit/push SHA is reported in chat.
