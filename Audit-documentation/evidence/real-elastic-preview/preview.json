@@ -1,0 +1,648 @@
+{
+  "applied": false,
+  "blocked": [
+    {
+      "input_path": "inbox/elastic-runners/real-batch-2026-10-03/Elastic_Runner_Solution_Design_BRD_v1 1 (1).docx",
+      "reason": "Binary extraction and secret review required; no OCR/Office extraction is configured",
+      "status": "blocked"
+    }
+  ],
+  "boundary": "Semantic labels are reviewed proposals; exact checks do not prove attribution or real deployment state.",
+  "classifications": [
+    {
+      "classifications": [
+        {
+          "evidence": "Synthetic meeting note: validate the federated subject before claiming authentication recovery. No live verification result is available.",
+          "label": "hypothetical_example",
+          "rationale": "Explicit synthetic supporting document/config/diagnostic evidence; no actual implementation is asserted"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-124b51cd263e801be30d32a3030125e35850cdbfa64064839f81cb5d74dee5bd"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "User: I choose Workload Identity rather than a stored client secret for the runner's cloud authentication. Revisit if the target platform cannot issue the required identity tokens.",
+          "label": "user_decision",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Assistant: I recommend installing every runner in the default namespace.",
+          "label": "assistant_recommendation",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: Do not adopt that namespace recommendation; namespace selection is still unresolved.",
+          "label": "user_statement",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: The example project is in identity validation; the next action is to verify the service account annotation and federated subject against a redacted configuration snapshot.",
+          "label": "user_statement",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Tool: The synthetic authentication attempt failed: token subject did not match the configured federated subject. No production access was attempted.",
+          "label": "tool_output",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Assistant: A federated identity subject must match the workload's service-account identity; this is conceptual context, not proof that a cluster is configured correctly.",
+          "label": "assistant_explanation",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: The reusable lesson from this example is to compare issuer, subject and audience before retrying authentication. This observation applies to federation mismatches, not every authentication failure.",
+          "label": "user_statement",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Quoted article: A large fleet might benefit from a centralized credential service.",
+          "label": "quoted_source",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Hypothetical: Suppose the runners were deployed successfully last month; this is not a reported event.",
+          "label": "hypothetical_example",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Speculation: The failure could involve a stale identity configuration; evidence is missing.",
+          "label": "unresolved_speculation",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "Command: simulated validation exited 1; token subject mismatch.",
+          "label": "command_output",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: Confirmed for this example: the runner controller is ARC on Kubernetes.",
+          "label": "user_confirmed_fact",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        },
+        {
+          "evidence": "User: Correction in this example: the actual issuer is unknown; preserve earlier speculative wording until reviewed.",
+          "label": "user_correction",
+          "rationale": "Synthetic speaker/intent annotation; independently reviewed in agent evaluation"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "# Example architecture\n\nSynthetic demonstration: GitHub Actions Runner Controller schedules ephemeral runners on Kubernetes. Workload Identity is a reviewed fixture decision. Cluster name, subscription, tenant, issuer, namespace and successful live authentication are unknown.",
+          "label": "hypothetical_example",
+          "rationale": "Explicit synthetic supporting document/config/diagnostic evidence; no actual implementation is asserted"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-3eff03d0da8a3a9f3ab4f5805aa5c018ce0bfd30656b4ef3a0f87e9c8da5c7d8"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "{\"fixture\": true, \"level\": \"ERROR\", \"message\": \"Federated subject mismatch; simulated result only\"}",
+          "label": "hypothetical_example",
+          "rationale": "Explicit synthetic supporting document/config/diagnostic evidence; no actual implementation is asserted"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-5aec8f2c3845f54faa5a30c81acd5588a0ba3b2160fad2d274d9b6ca4f62f3cc"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "# Synthetic redacted configuration, not a deployment manifest.\nkind: ServiceAccount\nmetadata:\n  name: example-runner\n  annotations:\n    identity-review: pending",
+          "label": "hypothetical_example",
+          "rationale": "Explicit synthetic supporting document/config/diagnostic evidence; no actual implementation is asserted"
+        }
+      ],
+      "provenance": "example",
+      "source_id": "src-7ef16e762e01a7541fbac9e9522c568aad26669417cde0ba4e013e4ec8f3109a"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "The architecture we expect to eventually find is roughly:",
+          "label": "assistant_explanation",
+          "rationale": "Expectation marker; the diagram describes an anticipated architecture, not discovery results."
+        },
+        {
+          "evidence": "Typical successful output:",
+          "label": "hypothetical_example",
+          "rationale": "Introduces illustrative kubectl output. Not a real command result; no runtime record is derived."
+        },
+        {
+          "evidence": "Run these first:",
+          "label": "assistant_recommendation",
+          "rationale": "Embedded instruction is review data; no kubectl/Helm command is executed."
+        },
+        {
+          "evidence": "so tell me where does this helm configs come from? from my understanding its a conatiner that host the helm charts and we execute from there?? how is it?",
+          "label": "quoted_source",
+          "rationale": "Apparently a question within a flattened conversation. Role/date cannot be authenticated; not a fact or adoption."
+        },
+        {
+          "evidence": "Our verified working model is now:",
+          "label": "assistant_explanation",
+          "rationale": "The imported assistant uses 'verified', but supporting screenshots/output are missing. Keep every associated state claim unverified."
+        },
+        {
+          "evidence": "We have almost everything except the Argo CD wiring that consumes those Helm values.",
+          "label": "assistant_explanation",
+          "rationale": "Reported knowledge gap. Missing Application/ApplicationSet definitions prevent checking the reported GitOps chain."
+        },
+        {
+          "evidence": "Kustomize does not render that Helm chart.",
+          "label": "assistant_explanation",
+          "rationale": "A claim about the described project setup; raw configuration is missing. Not a general assertion about all Kustomize capabilities."
+        },
+        {
+          "evidence": "Desired output would look roughly like:",
+          "label": "hypothetical_example",
+          "rationale": "The following file-search results are illustrative, not discovered files."
+        }
+      ],
+      "provenance": "unverified",
+      "source_id": "src-7f961ca61ec2f208f951f38888c5802214f285df60b67386c885faedb42e7806"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "[paragraph 12] Version 1.0 - Initial draft",
+          "label": "quoted_source",
+          "rationale": "Document-control designation, not final approval."
+        },
+        {
+          "evidence": "[paragraph 14] August 26, 2026",
+          "label": "quoted_source",
+          "rationale": "Document-stated date only; authorship/approval are not independently authenticated."
+        },
+        {
+          "evidence": "[paragraph 34] This document is a solution design, not a final architecture specification. Sizing, exact node-pool configuration, and infrastructure-as-code implementation will be finalized in a subsequent detailed design and build phase.",
+          "label": "quoted_source",
+          "rationale": "Explicit draft scope; sizing and implementation must stay unresolved."
+        },
+        {
+          "evidence": "[paragraph 33] This document defines the proposed solution design for the Elastic Runner Platform described in the Business Requirements Document (BRD) – Elastic Runner Platform, v1.2. It translates the business requirements into a concrete technical approach centred on the GitHub Actions Runner Controller (ARC) and Runner Scale Sets, supplemented by a separate track for licensed and static runner workloads.",
+          "label": "quoted_source",
+          "rationale": "Proposed architecture is a draft project-design candidate, not an adopted decision or observed running platform."
+        },
+        {
+          "evidence": "[paragraph 167] Workload Identity / OIDC for registry and cloud API access; no long-lived secrets stored in-cluster.",
+          "label": "quoted_source",
+          "rationale": "Normative desired security posture. Does not establish actual identity, federation or secret storage."
+        },
+        {
+          "evidence": "[paragraph 153] ARC controller and scale sets are deployed per region/cluster; a health-check-driven redirect to a secondary region's listener endpoint provides failover, sized as active-passive by default pending stakeholder confirmation of required failover depth.",
+          "label": "quoted_source",
+          "rationale": "Draft default explicitly pending confirmation; not an approved failover decision."
+        },
+        {
+          "evidence": "[paragraph 160] This phase is limited to telemetry exposure: the observability pipeline publishes structured, queryable events (failure reason, image version, resource saturation) to a store an AI agent can later query. Building the AI agent itself is out of scope for this phase, pending governance and data-access review.",
+          "label": "quoted_source",
+          "rationale": "Draft scope exclusion; not permission to build or connect an AI agent."
+        }
+      ],
+      "provenance": "unverified",
+      "source_id": "src-e5b75eb7fa30d48321404efbf73a0bccf7802a67a6507e01d1e7d31ac90685f8"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "Cherry, this screenshot is the Terraform/Terragrunt infrastructure layer for the Elastic Runner POC, specifically the AKS-003 stack.",
+          "label": "assistant_explanation",
+          "rationale": "Assistant interpreting screenshots that are not supplied; raw HCL/current deployment cannot be verified."
+        },
+        {
+          "evidence": "System pool runs the ARC controller and cluster addons only.",
+          "label": "assistant_explanation",
+          "rationale": "Reported configuration intent, not scheduling/output evidence."
+        },
+        {
+          "evidence": "Linux-only for this POC",
+          "label": "assistant_explanation",
+          "rationale": "Reported POC scope; not proof of production OS coverage."
+        },
+        {
+          "evidence": "Workload Identity: Currently false at creation because module v1.0.3 cannot configure the required OIDC issuer input in the shown setup. The stated design is to enable it afterward.",
+          "label": "assistant_explanation",
+          "rationale": "Temporal distinction: reported bootstrap false versus intended post-create enablement. Not a new adopted decision or confirmed incident."
+        },
+        {
+          "evidence": "This mi_identity is associated with the AKS infrastructure/control-plane configuration.",
+          "label": "assistant_explanation",
+          "rationale": "Imported distinction between cluster identity and pod federation; names and roles in adjacent text are reported, not independently verified."
+        },
+        {
+          "evidence": "64. Example Terragrunt execution",
+          "label": "hypothetical_example",
+          "rationale": "Explicit example framing applies to init/plan/apply outputs below."
+        },
+        {
+          "evidence": "Apply complete! Resources: 3 added, 0 changed, 0 destroyed.",
+          "label": "hypothetical_example",
+          "rationale": "Illustrative success output inside the example section; no command_output classification or deployment-success claim."
+        },
+        {
+          "evidence": "az aks update",
+          "label": "assistant_recommendation",
+          "rationale": "Embedded cloud mutation command is data; never executed for this request."
+        },
+        {
+          "evidence": "so when helping me understand also give me one sentence definition of concepts so it will be easy for me to revise",
+          "label": "quoted_source",
+          "rationale": "Apparently a prior user preference within flattened imported text; attribution/date unclear. Do not update personal preferences from it."
+        },
+        {
+          "evidence": "Entra admin integration: The Azure/Entra RBAC block shown is commented and contains a TODO for an Entra group.",
+          "label": "assistant_explanation",
+          "rationale": "Reported unfinished setup, not an observed authorization failure."
+        },
+        {
+          "evidence": "Current AKS-003 summary table",
+          "label": "assistant_explanation",
+          "rationale": "Assistant summary of described screenshot/config; not an actual Azure/Kubernetes query result."
+        }
+      ],
+      "provenance": "unverified",
+      "source_id": "src-eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21"
+    },
+    {
+      "classifications": [
+        {
+          "evidence": "It is really **one platform with several cooperating loops**: job-demand detection, runner creation, Kubernetes compute scaling, security, storage, observability, cost control, and recovery.",
+          "label": "assistant_explanation",
+          "rationale": "Architecture teaching summary; useful concept candidate with unverified technical accuracy."
+        },
+        {
+          "evidence": "**pulling the container image happens before the runner container starts**, so AKS registry pull authorization is normally associated with the node/kubelet identity or another registry authentication mechanism. Pod Workload Identity is principally useful once the pod is running and needs Azure APIs.",
+          "label": "assistant_explanation",
+          "rationale": "Imported technical caveat, not an adopted correction. Validate against actual configuration and authoritative documentation before treating it as established."
+        },
+        {
+          "evidence": "The requirement's security intent is sound, but the exact identity mechanism deserves validation during detailed design.",
+          "label": "assistant_explanation",
+          "rationale": "Supports a limited review lesson: distinguish design intent from implementation verification. No real incident or recovery is inferred."
+        },
+        {
+          "evidence": "**Foundation**",
+          "label": "assistant_recommendation",
+          "rationale": "Introduces suggested implementation workstreams; not an approved execution plan."
+        },
+        {
+          "evidence": "the solution design says it maps to **BRD v1.2 dated 26 Aug 2026**, while the tracked-change BRD attached here is **v1.1 dated 10 Aug 2026**.",
+          "label": "assistant_explanation",
+          "rationale": "A report of document version mismatch. The purported BRD v1.1/v1.2 originals were not supplied in this batch."
+        },
+        {
+          "evidence": "Now suppose something breaks.",
+          "label": "hypothetical_example",
+          "rationale": "Failure scenarios in the explanatory text are hypotheticals; not incident history."
+        }
+      ],
+      "provenance": "unverified",
+      "source_id": "src-fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1"
+    }
+  ],
+  "conflicts": [],
+  "duplicates": [],
+  "files": [
+    "concepts/records/elastic-runners-real-identity-roles.json",
+    "concepts/records/elastic-runners-real-scaling-loops.json",
+    "lessons/records/elastic-runners-real-design-validation.json",
+    "projects/elastic-runners/architecture.md",
+    "projects/elastic-runners/current-state.md",
+    "projects/elastic-runners/lessons.md",
+    "projects/elastic-runners/next-actions.md",
+    "projects/elastic-runners/open-questions.md",
+    "projects/elastic-runners/source-index.md",
+    "projects/elastic-runners/timeline.md",
+    "projects/records/elastic-runners-real-draft-design.json",
+    "projects/records/elastic-runners-real-gitops-wiring-gap.json",
+    "projects/records/elastic-runners-real-reported-poc.json",
+    "projects/records/elastic-runners-real-wi-bootstrap-gap.json",
+    "sources/projects/elastic-runners/chats/src-7f961ca61ec2f208f951f38888c5802214f285df60b67386c885faedb42e7806",
+    "sources/projects/elastic-runners/chats/src-eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21",
+    "sources/projects/elastic-runners/chats/src-fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1",
+    "sources/projects/elastic-runners/docs/src-e5b75eb7fa30d48321404efbf73a0bccf7802a67a6507e01d1e7d31ac90685f8",
+    "sources/projects/elastic-runners/manifest.json"
+  ],
+  "files_discovered": [
+    {
+      "input_path": "inbox/elastic-runners/real-batch-2026-10-03/1)Kubernetes+helm(1).txt",
+      "reason": null,
+      "sha256": "7f961ca61ec2f208f951f38888c5802214f285df60b67386c885faedb42e7806",
+      "source_id": "src-7f961ca61ec2f208f951f38888c5802214f285df60b67386c885faedb42e7806",
+      "status": "supported"
+    },
+    {
+      "input_path": "inbox/elastic-runners/real-batch-2026-10-03/BRD-implimentation-explaination.txt",
+      "reason": null,
+      "sha256": "fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1",
+      "source_id": "src-fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1",
+      "status": "supported"
+    },
+    {
+      "input_path": "inbox/elastic-runners/real-batch-2026-10-03/Elastic_Runner_Solution_Design_BRD_v1 1 (1).docx",
+      "reason": "Binary extraction and secret review required; no OCR/Office extraction is configured",
+      "status": "blocked"
+    },
+    {
+      "input_path": "inbox/elastic-runners/real-batch-2026-10-03/Elastic_Runner_Solution_Design_BRD_v1 1 (1).docx.extracted.txt",
+      "reason": null,
+      "sha256": "e5b75eb7fa30d48321404efbf73a0bccf7802a67a6507e01d1e7d31ac90685f8",
+      "source_id": "src-e5b75eb7fa30d48321404efbf73a0bccf7802a67a6507e01d1e7d31ac90685f8",
+      "status": "supported"
+    },
+    {
+      "input_path": "inbox/elastic-runners/real-batch-2026-10-03/Terragrunt setup intial.txt",
+      "reason": null,
+      "sha256": "eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21",
+      "source_id": "src-eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21",
+      "status": "supported"
+    }
+  ],
+  "new_sources": [
+    "sources/projects/elastic-runners/chats/src-7f961ca61ec2f208f951f38888c5802214f285df60b67386c885faedb42e7806",
+    "sources/projects/elastic-runners/chats/src-fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1",
+    "sources/projects/elastic-runners/docs/src-e5b75eb7fa30d48321404efbf73a0bccf7802a67a6507e01d1e7d31ac90685f8",
+    "sources/projects/elastic-runners/chats/src-eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21"
+  ],
+  "outcomes": [
+    {
+      "action": "create",
+      "candidate": {
+        "claims": {
+          "elastic-runners.reported.gitops.evidence_gap": "Imported assistant reports missing Argo CD definitions consuming ARC Helm values; current wiring unverified."
+        },
+        "content": "Imported Kubernetes/Helm conversation describes supporting Kustomize resources plus separate Argo CD Helm releases, but the Application/ApplicationSet bridge and referenced screenshots/files are absent. This is a reported documentation gap, not proof ARC is absent or deployed. Expected outputs, the assistant's 'verified' wording and embedded commands do not supply verification.",
+        "id": "elastic-runners-real-gitops-wiring-gap",
+        "last_validated": null,
+        "recorded_on": "2026-10-03",
+        "revision": 1,
+        "source": {
+          "date": "2026-10-03",
+          "ref": "sources/projects/elastic-runners/chats/src-7f961ca61ec2f208f951f38888c5802214f285df60b67386c885faedb42e7806",
+          "status": "unverified"
+        },
+        "status": "unverified",
+        "title": "Reported ARC GitOps evidence gap",
+        "type": "projects"
+      },
+      "path": "projects/records/elastic-runners-real-gitops-wiring-gap.json",
+      "rationale": "Codex reviewed the full source; this excerpt anchors the bounded summary. Imported draft/assistant text supplies unverified provenance, not adoption or observed deployment.",
+      "record_id": "elastic-runners-real-gitops-wiring-gap",
+      "record_type": "projects"
+    },
+    {
+      "action": "create",
+      "candidate": {
+        "claims": {
+          "elastic-runners.concept.scaling.explanation": "Imported explanation separates job-driven runner demand, node capacity scaling and predictive warm capacity; not verified implementation."
+        },
+        "content": "Assistant teaching material separates ARC runner-pod scaling, Kubernetes node-capacity scaling and proposed predictive/policy warm-capacity scaling. Numeric job counts, time windows, utilization thresholds and sample errors are teaching examples, not measured behavior. This bounded explanation has not been checked against installed versions or authoritative technical documentation.",
+        "id": "elastic-runners-real-scaling-loops",
+        "last_validated": null,
+        "recorded_on": "2026-10-03",
+        "revision": 1,
+        "source": {
+          "date": "2026-10-03",
+          "ref": "sources/projects/elastic-runners/chats/src-fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1",
+          "status": "unverified"
+        },
+        "status": "unverified",
+        "title": "Imported explanation of scaling responsibilities",
+        "type": "concepts"
+      },
+      "path": "concepts/records/elastic-runners-real-scaling-loops.json",
+      "rationale": "Codex reviewed the full source; this excerpt anchors the bounded summary. Imported draft/assistant text supplies unverified provenance, not adoption or observed deployment.",
+      "record_id": "elastic-runners-real-scaling-loops",
+      "record_type": "concepts"
+    },
+    {
+      "action": "create",
+      "candidate": {
+        "claims": {
+          "elastic-runners.lesson.design_validation.proposal": "Imported review recommends validating exact identity mechanisms separately from design security intent."
+        },
+        "content": "Proposed review lesson from assistant explanation: a draft requirement's security intent does not establish its exact implementation. The image-pull identity caveat illustrates an unresolved design question. This is neither a demonstrated outage lesson nor evidence of a corrected deployment; adoption and technical verification remain pending.",
+        "id": "elastic-runners-real-design-validation",
+        "last_validated": null,
+        "recorded_on": "2026-10-03",
+        "revision": 1,
+        "source": {
+          "date": "2026-10-03",
+          "ref": "sources/projects/elastic-runners/chats/src-fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1",
+          "status": "unverified"
+        },
+        "status": "unverified",
+        "title": "Proposed lesson: validate implementation behind security intent",
+        "type": "lessons"
+      },
+      "path": "lessons/records/elastic-runners-real-design-validation.json",
+      "rationale": "Codex reviewed the full source; this excerpt anchors the bounded summary. Imported draft/assistant text supplies unverified provenance, not adoption or observed deployment.",
+      "record_id": "elastic-runners-real-design-validation",
+      "record_type": "lessons"
+    },
+    {
+      "action": "create",
+      "candidate": {
+        "claims": {
+          "elastic-runners.design.document_version": "Supplied solution design states v1.0 Initial draft, dated 2026-08-26, mapped to BRD v1.2; approval unknown.",
+          "elastic-runners.design.execution_paths": "Draft proposes ARC ephemeral scale sets and separate static/licensed runners; deployed state unknown.",
+          "elastic-runners.design.security_intent": "Draft proposes Workload Identity/OIDC and isolation; mechanism and adoption unverified."
+        },
+        "content": "Document-stated 2026-08-26 initial solution design, not a final architecture. It proposes ARC ephemeral runner tiers, a separate licensed/static track, shared observability/cost/security/artifact services and telemetry exposure without building an AI agent. Sizing, IaC, identity mechanism and failover depth are not finalized. The parent original is hash-bound in the extracted header but not preserved by V2. No current deployment, approved decision or actual incident is established.",
+        "id": "elastic-runners-real-draft-design",
+        "last_validated": null,
+        "recorded_on": "2026-10-03",
+        "revision": 1,
+        "source": {
+          "date": "2026-08-26",
+          "ref": "sources/projects/elastic-runners/docs/src-e5b75eb7fa30d48321404efbf73a0bccf7802a67a6507e01d1e7d31ac90685f8",
+          "status": "unverified"
+        },
+        "status": "unverified",
+        "title": "Elastic Runner solution design draft",
+        "type": "projects"
+      },
+      "path": "projects/records/elastic-runners-real-draft-design.json",
+      "rationale": "Codex reviewed the full source; this excerpt anchors the bounded summary. Imported draft/assistant text supplies unverified provenance, not adoption or observed deployment.",
+      "record_id": "elastic-runners-real-draft-design",
+      "record_type": "projects"
+    },
+    {
+      "action": "create",
+      "candidate": {
+        "claims": {
+          "elastic-runners.reported.poc.pool_limits": "Assistant summary reports fixed 1 system node, runsmall 0–6 and runmedium 0–3; not measured capacity.",
+          "elastic-runners.reported.poc.scope": "Assistant notes report private Linux-only AKS-003 with system, runsmall and runmedium pools; deployment unverified."
+        },
+        "content": "Imported assistant notes describe screenshot/config intent for AKS-003: private Linux-only POC, fixed system pool and elastic Small/Medium pools, Azure CNI Overlay, enterprise UDR, Istio disabled and centrally selected Terraform modules. Actual HCL/screenshots and live output are absent. Version pins, names, pool counts and flags are reports about intended configuration, not confirmed production state.",
+        "id": "elastic-runners-real-reported-poc",
+        "last_validated": null,
+        "recorded_on": "2026-10-03",
+        "revision": 1,
+        "source": {
+          "date": "2026-10-03",
+          "ref": "sources/projects/elastic-runners/chats/src-eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21",
+          "status": "unverified"
+        },
+        "status": "unverified",
+        "title": "Reported AKS-003 POC configuration",
+        "type": "projects"
+      },
+      "path": "projects/records/elastic-runners-real-reported-poc.json",
+      "rationale": "Codex reviewed the full source; this excerpt anchors the bounded summary. Imported draft/assistant text supplies unverified provenance, not adoption or observed deployment.",
+      "record_id": "elastic-runners-real-reported-poc",
+      "record_type": "projects"
+    },
+    {
+      "action": "create",
+      "candidate": {
+        "claims": {
+          "elastic-runners.reported.identity.bootstrap": "Assistant notes report Workload Identity false at initial create due to a claimed v1.0.3 OIDC-input limitation; intended enablement afterward unverified."
+        },
+        "content": "The notes report a creation-time Workload Identity workaround and proposed post-create enablement. The draft targets Workload Identity/OIDC, so keep target and bootstrap stage distinct. Module limitation, actual enablement, IaC drift, federation and secret retrieval remain unverified. No deployment command was executed, no approved UAMI decision is inferred and no incident/recovery is established.",
+        "id": "elastic-runners-real-wi-bootstrap-gap",
+        "last_validated": null,
+        "recorded_on": "2026-10-03",
+        "revision": 1,
+        "source": {
+          "date": "2026-10-03",
+          "ref": "sources/projects/elastic-runners/chats/src-eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21",
+          "status": "unverified"
+        },
+        "status": "unverified",
+        "title": "Reported Workload Identity bootstrap gap",
+        "type": "projects"
+      },
+      "path": "projects/records/elastic-runners-real-wi-bootstrap-gap.json",
+      "rationale": "Codex reviewed the full source; this excerpt anchors the bounded summary. Imported draft/assistant text supplies unverified provenance, not adoption or observed deployment.",
+      "record_id": "elastic-runners-real-wi-bootstrap-gap",
+      "record_type": "projects"
+    },
+    {
+      "action": "create",
+      "candidate": {
+        "claims": {
+          "elastic-runners.concept.identity.roles": "Imported explanation distinguishes AKS infrastructure identity from a pod's ServiceAccount/OIDC federation; actual identity bindings unknown."
+        },
+        "content": "Assistant explanation distinguishes an AKS control-plane managed identity from pod Workload Identity federation using a Kubernetes ServiceAccount. Do not assume a reused cluster UAMI is also the workload identity or registry image-pull identity. This concept is imported and unverified; actual bindings and authoritative technical validation are missing.",
+        "id": "elastic-runners-real-identity-roles",
+        "last_validated": null,
+        "recorded_on": "2026-10-03",
+        "revision": 1,
+        "source": {
+          "date": "2026-10-03",
+          "ref": "sources/projects/elastic-runners/chats/src-eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21",
+          "status": "unverified"
+        },
+        "status": "unverified",
+        "title": "Imported cluster versus workload identity distinction",
+        "type": "concepts"
+      },
+      "path": "concepts/records/elastic-runners-real-identity-roles.json",
+      "rationale": "Codex reviewed the full source; this excerpt anchors the bounded summary. Imported draft/assistant text supplies unverified provenance, not adoption or observed deployment.",
+      "record_id": "elastic-runners-real-identity-roles",
+      "record_type": "concepts"
+    }
+  ],
+  "project": "elastic-runners",
+  "project_views": [
+    "projects/elastic-runners/README.md",
+    "projects/elastic-runners/architecture.md",
+    "projects/elastic-runners/current-state.md",
+    "projects/elastic-runners/decisions.md",
+    "projects/elastic-runners/incidents.md",
+    "projects/elastic-runners/lessons.md",
+    "projects/elastic-runners/next-actions.md",
+    "projects/elastic-runners/open-questions.md",
+    "projects/elastic-runners/source-index.md",
+    "projects/elastic-runners/timeline.md"
+  ],
+  "questions": [
+    "Is the 2026-08-26 solution design approved, and which approved BRD version governs it?",
+    "What is the actual current implementation state, cluster identifier, environment and desired next outcome?",
+    "Which raw HCL, module version, Helm values and Argo CD Application/ApplicationSet definitions support the reported configuration?",
+    "Was post-create OIDC/Workload Identity enabled and reconciled into IaC, and what redacted evidence verifies the identity bindings?",
+    "What resolves the image-pull identity caveat, namespace discrepancy, Windows/size-tier scope gaps and failover routing mechanics?"
+  ],
+  "skill_candidates": [],
+  "supported": 4,
+  "unresolved": [
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-124b51cd263e801be30d32a3030125e35850cdbfa64064839f81cb5d74dee5bd"
+    },
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-3652ecfda035fb61c4f6c17471877a47347531be89509e7baed8c3ab5a599ec1"
+    },
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-3eff03d0da8a3a9f3ab4f5805aa5c018ce0bfd30656b4ef3a0f87e9c8da5c7d8"
+    },
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-5aec8f2c3845f54faa5a30c81acd5588a0ba3b2160fad2d274d9b6ca4f62f3cc"
+    },
+    {
+      "items": [
+        "Actual cluster implementation and live verification remain unknown"
+      ],
+      "source_id": "src-7ef16e762e01a7541fbac9e9522c568aad26669417cde0ba4e013e4ec8f3109a"
+    },
+    {
+      "items": [
+        "Missing ARC-Helm-How it was setup(1).txt, referenced Markdown files and GitOps screenshots; their contents were not available.",
+        "Raw Argo CD Application/ApplicationSet and Helm values files are absent; wiring, release versions, selectors, anti-affinity and numeric limits are unverified.",
+        "Listener location varies within the conversation (arc-runners versus arc-system); the diagram uses arc-systems. Actual namespaces need configuration evidence.",
+        "Relative Yesterday/Today timestamps and source speaker roles cannot establish dates, identity or user adoption."
+      ],
+      "source_id": "src-7f961ca61ec2f208f951f38888c5802214f285df60b67386c885faedb42e7806"
+    },
+    {
+      "items": [
+        "DOCX original remains binary-blocked. Only paragraph/table text is a planned preserved source; original retention/apply is not supported by this V2 command.",
+        "Draft approval/reviewer is unknown; no user adoption of UAMI, network choices, node sizes or failover is evidenced.",
+        "Text derivative parent DOCX SHA256 is 1dc2b87a73e2f60459c49d12b25c9ce1f0bcbe653f4d1154a116cef97f4e9d9d. The embedded diagram was inspected separately and is not represented by the preserved text alone.",
+        "BRD v1.2 baseline, sizing, node-pool configuration, advanced scaling, registry identity, Windows Desktop and failover mechanics need detailed-design validation."
+      ],
+      "source_id": "src-e5b75eb7fa30d48321404efbf73a0bccf7802a67a6507e01d1e7d31ac90685f8"
+    },
+    {
+      "items": [
+        "Raw Terragrunt parent/child HCL, Terraform module and screenshots are absent; names, pinned versions, settings and role permissions are reported only.",
+        "Actual AKS cluster identity is unknown. Illustrative -001 context and reported -003 stack do not prove different live clusters.",
+        "Post-create OIDC/Workload Identity enablement, drift reconciliation and federated service-account bindings have no supplied execution/verification evidence.",
+        "POC Linux-only/small-medium scope differs from draft Windows/Large/XL target; this is a scope gap, not a proven contradictory live state.",
+        "Entra admin group, local-account policy, monitoring TODO and branch mapping need current configuration/verification."
+      ],
+      "source_id": "src-eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21"
+    },
+    {
+      "items": [
+        "Explanatory assistant claims are not independently validated; no approved user decision is present.",
+        "Original approved BRD v1.2 and the reported tracked-change v1.1 BRD are missing. The supplied DOCX is a solution design, despite its filename containing BRD.",
+        "Registry image-pull versus pod identity mechanism needs technical validation; this caveat is not an adopted correction.",
+        "Windows Desktop, debug-retention controller, KEDA integration and failover job routing remain detailed-design questions."
+      ],
+      "source_id": "src-fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1"
+    }
+  ],
+  "unsupported": []
+}

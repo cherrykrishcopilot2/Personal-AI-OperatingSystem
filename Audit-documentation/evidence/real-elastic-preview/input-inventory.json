@@ -1,0 +1,60 @@
+{
+  "boundary": "Copies are noncanonical ignored intake only; no source preservation/memory/views applied. Findings contain pattern/line metadata, never matched values.",
+  "date": "2026-10-03",
+  "files": [
+    {
+      "authorship_date": "unknown; filesystem timestamp is not source authorship evidence",
+      "bytes": 30716,
+      "filename": "1)Kubernetes+helm(1).txt",
+      "inbox_path": "inbox/elastic-runners/real-batch-2026-10-03/1)Kubernetes+helm(1).txt",
+      "original_path": "C:\\Users\\chara\\Documents\\My Library(organised by codex)\\DevOps\\Projects\\KnackForge\\Elastic Runners\\1)Kubernetes+helm(1).txt",
+      "preflight_status": "safe-text",
+      "secret_findings": [],
+      "sha256": "7f961ca61ec2f208f951f38888c5802214f285df60b67386c885faedb42e7806",
+      "text_lines": 1203
+    },
+    {
+      "authorship_date": "unknown; filesystem timestamp is not source authorship evidence",
+      "bytes": 35612,
+      "filename": "BRD-implimentation-explaination.txt",
+      "inbox_path": "inbox/elastic-runners/real-batch-2026-10-03/BRD-implimentation-explaination.txt",
+      "original_path": "C:\\Users\\chara\\Documents\\My Library(organised by codex)\\DevOps\\Projects\\KnackForge\\Elastic Runners\\BRD-implimentation-explaination.txt",
+      "preflight_status": "safe-text",
+      "secret_findings": [],
+      "sha256": "fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1",
+      "text_lines": 1610
+    },
+    {
+      "authorship_date": "unknown; filesystem timestamp is not source authorship evidence",
+      "bytes": 346631,
+      "derivative_path": "inbox/elastic-runners/real-batch-2026-10-03/Elastic_Runner_Solution_Design_BRD_v1 1 (1).docx.extracted.txt",
+      "derivative_sha256": "e5b75eb7fa30d48321404efbf73a0bccf7802a67a6507e01d1e7d31ac90685f8",
+      "extraction": {
+        "comments_present": false,
+        "images": 1,
+        "paragraphs": 184,
+        "tables": 17,
+        "tracked_deletions": 0,
+        "tracked_insertions": 0,
+        "xml_secret_findings": []
+      },
+      "filename": "Elastic_Runner_Solution_Design_BRD_v1 1 (1).docx",
+      "inbox_path": "inbox/elastic-runners/real-batch-2026-10-03/Elastic_Runner_Solution_Design_BRD_v1 1 (1).docx",
+      "original_path": "C:\\Users\\chara\\Documents\\My Library(organised by codex)\\DevOps\\Projects\\KnackForge\\Elastic Runners\\Elastic_Runner_Solution_Design_BRD_v1 1 (1).docx",
+      "preflight_status": "binary-blocked-by-V2",
+      "sha256": "1dc2b87a73e2f60459c49d12b25c9ce1f0bcbe653f4d1154a116cef97f4e9d9d"
+    },
+    {
+      "authorship_date": "unknown; filesystem timestamp is not source authorship evidence",
+      "bytes": 81587,
+      "filename": "Terragrunt setup intial.txt",
+      "inbox_path": "inbox/elastic-runners/real-batch-2026-10-03/Terragrunt setup intial.txt",
+      "original_path": "C:\\Users\\chara\\Documents\\My Library(organised by codex)\\DevOps\\Projects\\KnackForge\\Elastic Runners\\Terragrunt setup intial.txt",
+      "preflight_status": "safe-text",
+      "secret_findings": [],
+      "sha256": "eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21",
+      "text_lines": 3274
+    }
+  ],
+  "timezone": "Asia/Calcutta (IST)"
+}

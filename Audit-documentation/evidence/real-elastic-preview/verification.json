@@ -1,0 +1,73 @@
+{
+  "applied": false,
+  "batch": {
+    "blocked": 1,
+    "candidate_counts": {
+      "concepts": 2,
+      "decisions": 0,
+      "incidents": 0,
+      "lessons": 1,
+      "projects": 4
+    },
+    "classifications": 32,
+    "duplicates": 0,
+    "exact_key_conflicts": 0,
+    "intake_objects": 5,
+    "new_source_copies_planned": 4,
+    "original_files": 4,
+    "planned_writes": 19,
+    "safe_text": 4,
+    "unresolved_items": 17,
+    "unsupported": 0
+  },
+  "canonical_before_equals_after": true,
+  "canonical_files_checked": 56,
+  "date": "2026-10-03",
+  "discovery_exit": 0,
+  "isolated_files_before_equals_after": true,
+  "isolated_root": "C:\\Users\\chara\\AppData\\Local\\Temp\\elastic-real-preview-j53e3bkg\\repo",
+  "originals": [
+    {
+      "filename": "1)Kubernetes+helm(1).txt",
+      "sha256": "7f961ca61ec2f208f951f38888c5802214f285df60b67386c885faedb42e7806",
+      "unchanged": true
+    },
+    {
+      "filename": "BRD-implimentation-explaination.txt",
+      "sha256": "fd8b2e450fec2f6f2453861683a97d8a73c9dbbf5b34667c596d3fa9d6b2a0c1",
+      "unchanged": true
+    },
+    {
+      "filename": "Elastic_Runner_Solution_Design_BRD_v1 1 (1).docx",
+      "sha256": "1dc2b87a73e2f60459c49d12b25c9ce1f0bcbe653f4d1154a116cef97f4e9d9d",
+      "unchanged": true
+    },
+    {
+      "filename": "Terragrunt setup intial.txt",
+      "sha256": "eaaefdad7e24dd85f61b6e996b86a2a3036fc9db4e1f805f11a31474dd3e0a21",
+      "unchanged": true
+    }
+  ],
+  "preview_exit": 0,
+  "published": false,
+  "real_source_negative_checks": [
+    {
+      "check": "assistant_as_decision",
+      "reason": "A recommendation is not an adopted decision",
+      "status": "rejected_as_expected"
+    },
+    {
+      "check": "example_as_fact",
+      "reason": "Hypotheticals must remain examples",
+      "status": "rejected_as_expected"
+    },
+    {
+      "check": "invented_excerpt",
+      "reason": "Classification evidence must be an exact source excerpt",
+      "status": "rejected_as_expected"
+    }
+  ],
+  "scope": "Only the requested real batch is discovered. Existing canonical records and source manifest are retained for duplicate/conflict checks. Historical fixture classifications/unresolved items may occur in the full report; batch counts exclude them. No apply, deployment, connection or push was performed.",
+  "timezone": "Asia/Calcutta (IST)",
+  "validation_exit": 0
+}

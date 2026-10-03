@@ -28,4 +28,6 @@ V2 implementation and local audit closure are published and directly verified th
 
 ## Next task
 
+Subsequent user request: [task19](task19.md) reviews four real Elastic Runners documents and stops at preview; publication authorization above does not extend to these documents.
+
 No further task requested. Finish this audit commit/push verification, then await the user's next request.
