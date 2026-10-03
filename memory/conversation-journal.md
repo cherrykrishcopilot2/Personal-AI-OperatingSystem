@@ -62,3 +62,12 @@ Source: delivered user voice input.
 > Oh, you need to push it to the uh GitHub repo so I can have a look at it
 
 Scope: publish the journal and related project-intake notes to this repository's GitHub `main` branch using an ordinary push. This does not authorize publishing a cloud environment snapshot or unrelated external actions. Actual execution evidence is in [task10](../Audit-documentation/task10.md).
+
+## 2026-10-03 — Publication confirmation request
+
+Classification: question / response preference.
+Source: delivered user voice input.
+
+> Uh... No, no, file link. I open the repo itself. Did you commit and push it
+
+The user will open the repository directly and prefers confirmation of the commit/push rather than a file link. GitHub publication was verified during this authorized task; see [task10](../Audit-documentation/task10.md).
