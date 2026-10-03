@@ -25,4 +25,4 @@ Pull succeeded. The updated repository confirms Elastic Runners is an active ARC
 
 ## Next task
 
-Resume [V2 task14](task14.md) using the pulled baseline, current project provenance and journal instructions.
+Requested pull is complete. [V2 task14](task14.md) records the resumed and completed build.

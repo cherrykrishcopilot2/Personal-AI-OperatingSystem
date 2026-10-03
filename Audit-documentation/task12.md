@@ -29,4 +29,4 @@ Implemented tools/project_context.py and schemas/context.schema.json; project me
 
 ## Next task
 
-Continue [task13](task13.md).
+Completed successor: [evaluation/delivery task13](task13.md). Await real project evidence.

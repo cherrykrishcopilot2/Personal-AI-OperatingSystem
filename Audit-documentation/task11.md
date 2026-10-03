@@ -29,4 +29,4 @@ Implemented docs/librarian.md, strict source/evidence review schema, original V0
 
 ## Next task
 
-Continue [task12](task12.md).
+Completed successor: [context/workflows task12](task12.md). No implementation remains.

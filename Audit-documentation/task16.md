@@ -29,7 +29,4 @@ Implemented tools/intake.py and schemas, preview/apply, hash-addressed originals
 
 ## Next task
 
-Continue [task11](task11.md).
-
-
-Checkpoint: implemented tools/intake.py, schemas/intake.schema.json and schemas/manifest.schema.json; tools/harness.py supports explicit preview/apply, exact-byte source writes/rollback/recovery and transactional validation. Tests exercise discovery, duplicates, unsafe inputs, source hashes, immutable reviews, correction conflicts and nonconflicting archived revisions. Latest V2 suite passed 28 cases with one native symlink test skipped; final acceptance remains pending.
+Completed successors: [Librarian/views task11](task11.md), [context task12](task12.md), [delivery task13](task13.md).

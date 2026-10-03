@@ -29,4 +29,4 @@ Baseline and design prerequisite completed; implementation is tracked by success
 
 ## Next task
 
-Continue [task16](task16.md).
+Completed successor: [ingestion task16](task16.md).

@@ -4,6 +4,8 @@
 
 ## Architecture and scope
 
+Local implementation commit: **5e3be83**. Post-commit working tree was clean. The following audit-only closure commit contains final task statuses; its hash and clean-state confirmation are reported in chat. No V2 push occurred.
+
 One mixed project inbox -> exact discovery/path checks/secret scan/hash/deduplication -> source preservation plan -> Codex Librarian semantic review -> original V0.1 schema/revision/conflict guards -> preview -> explicit apply -> transactional originals/manifest/memory/views -> verification -> reflection -> Git. [Detailed Mermaid/tree](architecture-v2.md), [migration](migration-v2.md), [limits](limitations-v2.md), [resumable plan](../plans/v2.md).
 
 Added intake and context modules, three schemas, Librarian procedure, source manifests, ten generated views per project and an evidence runner. Preserved original memory/capture schemas, typed JSON interfaces, exact contradiction/history/resolution behavior, three skills, helper commands, reflection and V0.1 tests/evidence. Necessary extensions: original-byte transaction/recovery, explicit ingestion/context CLI, broader obvious-secret checks and project integrity validation. No canonical JSON migration, database, embeddings, cloud deployment, scheduler or fleet.

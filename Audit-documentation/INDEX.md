@@ -16,8 +16,8 @@ Times use Asia/Calcutta (IST, UTC+05:30).
 | 10 | Push journal and project intake to GitHub | Completed | [task10.md](task10.md) |
 | 11 | Librarian candidates and generated project spaces | Completed | [task11.md](task11.md) |
 | 12 | Scoped Context Package and user workflows | Completed | [task12.md](task12.md) |
-| 13 | V2 evaluation, Elastic demo and local delivery | Verified; local commit pending | [task13.md](task13.md) |
-| 14 | Personal AI OS V2.0 overall build | Verified; local commit pending | [task14.md](task14.md) |
+| 13 | V2 evaluation, Elastic demo and local delivery | Completed | [task13.md](task13.md) |
+| 14 | Personal AI OS V2.0 overall build | Completed | [task14.md](task14.md) |
 | 15 | V2 baseline, architecture and migration proposal | Completed | [task15.md](task15.md) |
 | 16 | Project inbox, sources and transactional ingestion | Completed | [task16.md](task16.md) |
 | 17 | Pull updated repository and preserve V2 drafts | Completed | [task17.md](task17.md) |
