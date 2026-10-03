@@ -1,0 +1,23 @@
+{
+  "claims": {
+    "elastic-runners.platform": "Kubernetes",
+    "elastic-runners.project_status": "active",
+    "elastic-runners.runner_controller": "GitHub Actions Runner Controller (ARC)"
+  },
+  "content": "Active company project named Elastic Runners, involving GitHub Actions Runner Controller (ARC) on Kubernetes. The specific outcome, cluster location, installation state, deadlines, blockers, and next action have not yet been provided. No prior ChatGPT Project conversations or files have been imported. Continue the handoff incrementally from the current task and explicitly supplied evidence.",
+  "id": "elastic-runners",
+  "last_validated": {
+    "date": "2026-10-03",
+    "evidence": "The user stated they are working on Elastic Runners and answered Exactly when asked whether ARC means GitHub Actions Runner Controller on Kubernetes."
+  },
+  "recorded_on": "2026-10-03",
+  "revision": 1,
+  "source": {
+    "date": "2026-10-03",
+    "ref": "User conversation on 2026-10-03: named Elastic Runners as a company project and explicitly confirmed GitHub Actions Runner Controller (ARC) on Kubernetes.",
+    "status": "user-confirmed"
+  },
+  "status": "confirmed",
+  "title": "Elastic Runners",
+  "type": "projects"
+}

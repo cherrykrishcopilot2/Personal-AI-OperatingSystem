@@ -1,8 +1,9 @@
 # Project index
 
-## Confirmed active project
+## Confirmed active projects
 
 - [Personal AI OS V0.1](records/personal-ai-os.json): build the local-first execution harness requested on 2026-10-03. Status/next action and provenance are in the canonical record; architecture is in `../docs/architecture.md`.
+- [Elastic Runners](records/elastic-runners.json): active company project involving GitHub Actions Runner Controller (ARC) on Kubernetes, confirmed on 2026-10-03. Current installation state, specific outcome, and next action remain unknown.
 
 The imported discussion mentions a personal AI OS, CONATUS, and SkillForge. The personal AI OS is the current workspace objective. The other names remain ideas until the user confirms their status, priorities, and intended outcomes.
 
