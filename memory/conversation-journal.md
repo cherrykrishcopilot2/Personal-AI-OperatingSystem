@@ -1,0 +1,55 @@
+# Conversation journal
+
+Started: 2026-10-03. Dates use Asia/Calcutta (IST).
+Source: user messages and delivered voice transcripts in the Personal AI OS setup conversation.
+
+## Recording policy
+
+The user requested a Markdown file that is updated with what they say. Append incoming user messages from repository-attached sessions as dated entries, preserving the text actually received and its source. Voice transcription may contain errors; do not describe it as verified audio transcription. If a message was already captured, do not duplicate it. When transcript excerpts are repeated or overlap, preserve distinct user utterances once.
+
+Distinguish confirmed facts, questions, requests, hypotheses, and hypothetical examples. A quoted question or imagined event is not a confirmed biographical fact. Keep corrections alongside the earlier wording with their dates; use the canonical memory CLI for structured factual updates. Keep secrets and access tokens out of this journal.
+
+This is a source journal, not a guarantee of automatic recording outside sessions that can read and write this repository. It does not import inaccessible ChatGPT Projects, other chats, or laptop-only files. Existing earlier conversation context below is a selective summary; verbatim entries begin with this recording request. No exact clock times are available for these messages.
+
+## 2026-10-03 — Context already confirmed
+
+- The user wants a personal AI operating system inspired by the Gary Tan discussion, with this repository holding useful context, procedures, tools, and learning.
+- The user wants to interact through ordinary typed or spoken conversation with Codex as the interface to the repository-backed harness.
+- The user works on Elastic Runners and explicitly confirmed that it involves GitHub Actions Runner Controller (ARC) on Kubernetes. Current project details remain unknown; see [the project record](../projects/records/elastic-runners.json).
+- The user wants a bridge from existing ChatGPT company Projects into this repository. A gradual handoff was discussed; no prior project chats or files have been imported.
+
+These bullets summarize direct user statements available in this session. They are not a complete transcript of the earlier conversation.
+
+## 2026-10-03 — Table-tennis example
+
+Classification: hypothetical example / question, not a confirmed life event.
+Source: delivered voice transcript excerpt.
+
+> Like suppose For an instance, I... Uh...h... have updated your memory, like the project repo's memory with a dot MD about, how I want table tennis in my college. And after ten years I come to you and ask. Tell me what happened that day. Will you go through my repo, get all the memory and everything
+
+The wording around table tennis is unclear in the transcript. The user was illustrating future retrieval of a saved event. No college event, match result, date, or personal achievement is established by this example.
+
+## 2026-10-03 — Journal request
+
+Classification: explicit user request.
+Source: delivered user voice input.
+
+> Can you create a dot MD and update all the things I say
+
+Action: create this source journal and make its capture policy discoverable to repository-attached sessions. Local files and commits do not automatically update GitHub or a published cloud snapshot.
+
+## 2026-10-03 — Presence check
+
+Classification: question.
+Source: delivered user voice input.
+
+> You're still there
+
+## 2026-10-03 — Journal location
+
+Classification: question.
+Source: delivered user voice input.
+
+> Uh, which folder exactly
+
+Answer: `memory/conversation-journal.md` inside the current Personal-AI-OperatingSystem cloud checkout. Local saves do not by themselves update GitHub or another device's checkout.

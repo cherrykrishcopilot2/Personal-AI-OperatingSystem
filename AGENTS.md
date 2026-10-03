@@ -23,6 +23,7 @@ This repository is the user's portable system of record. Start with the outcome,
 - `tools/harness.py`, `evals/README.md`: exact operations and verification.
 - `docs/reflection.md`, `reflections/records/`: capture memory, skill, tool, automation candidate, or nothing.
 - `memory/conflicts/`, `memory/history/`: unsettled claims and prior revisions.
+- `memory/conversation-journal.md`: dated user statements and recording scope; distinguish quoted source text from confirmed facts.
 - `Audit-documentation/INDEX.md`: numbered UIER history; maintain the current task record through follow-ups.
 
 ## How to work with this knowledge
@@ -34,6 +35,7 @@ This repository is the user's portable system of record. Start with the outcome,
 - Prefer a concrete task and its actual information needs before adding an integration, skill, automation, index, graph, or dashboard.
 - Never claim an app is connected or a workflow is operational until it has been tested in this workspace.
 - Keep secrets and access tokens out of these Markdown files.
+- Follow the user's journal request in repository-attached sessions: append distinct incoming user statements to `memory/conversation-journal.md` with date/source/classification, preserve corrections, and label hypotheticals. Record only messages actually available; never imply access to all other chats or background recording.
 - Use deterministic code for exact computation/validation. After meaningful work, verify and reflect. Fixture success does not establish live recovery, user mastery, or operational automation.
 - Read open conflicts before relying on affected memory. Cite source and last-validation dates; unknown personal fields remain unknown.
 - No external account connection, cloud mutation, deployment, destructive change, push, or publication without explicit approval. Record automation candidates without scheduling them.
