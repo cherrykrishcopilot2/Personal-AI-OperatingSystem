@@ -33,4 +33,6 @@ Ran tools/evaluate_v2.py: 65 tests in 55.550 seconds, OK with one native Windows
 
 ## Next task
 
+The user subsequently requested remote publication; [task18](task18.md) records that authorized follow-up.
+
 No requested V2 build work remains. Further publishing requires explicit authorization.

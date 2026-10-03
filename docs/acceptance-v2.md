@@ -4,6 +4,8 @@
 
 ## Architecture and scope
 
+Subsequent publication: the user explicitly requested remote push after local delivery. Implementation `5e3be83` and closure `4210b23` are published to origin/main with direct remote-SHA verification. [Task18](../Audit-documentation/task18.md) records publication and the following audit commit; earlier no-push statements describe the local-build checkpoint.
+
 Local implementation commit: **5e3be83**. Post-commit working tree was clean. The following audit-only closure commit contains final task statuses; its hash and clean-state confirmation are reported in chat. No V2 push occurred.
 
 One mixed project inbox -> exact discovery/path checks/secret scan/hash/deduplication -> source preservation plan -> Codex Librarian semantic review -> original V0.1 schema/revision/conflict guards -> preview -> explicit apply -> transactional originals/manifest/memory/views -> verification -> reflection -> Git. [Detailed Mermaid/tree](architecture-v2.md), [migration](migration-v2.md), [limits](limitations-v2.md), [resumable plan](../plans/v2.md).

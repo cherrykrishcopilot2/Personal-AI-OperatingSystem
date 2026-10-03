@@ -33,4 +33,6 @@ Pulled origin/main at user request, preserved colliding drafts/remote task8-task
 
 ## Next task
 
+Subsequent user authorization: [task18](task18.md) publishes the completed V2 build to the configured remote. The no-push statements above describe the earlier local-delivery checkpoint.
+
 All V2 linked workstreams are complete. Await the next user request; live Elastic Runners evidence remains unknown.

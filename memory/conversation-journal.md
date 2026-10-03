@@ -1,5 +1,15 @@
 # Conversation journal
 
+## 2026-10-03 — V2 remote publication authorization
+
+Classification: explicit request / publication authorization. Source: typed user message in this repository-attached Windows session.
+
+> push to the remote
+
+Scope: publish completed V2 implementation/audits and this request's publication record to the configured origin/main with ordinary pushes. [Task18](../Audit-documentation/task18.md) records actual execution and verification.
+
+Result: V2 commits pushed successfully through `4210b23`; direct remote query matched `4210b236caea7a246de2ee78052b01e5c6efe29a`. The publication audit is committed/pushed next under this same authorization. Final remote SHA and clean status are reported in chat.
+
 ## 2026-10-03 — Continue after pull
 
 Classification: request. Source: typed user message in the repository-attached Windows session.
